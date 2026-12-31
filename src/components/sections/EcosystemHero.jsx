@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Github } from 'lucide-react';
 import Reveal from './Reveal';
 import LbcLogo from '@/components/LbcLogo';
+import { HeroSpaceField } from '@/components/SiteBackground';
 import { activeClientCount, liveProductCount, GITHUB_URL } from '@/data/ecosystem';
 
 const LOGO_512 =
@@ -17,6 +18,8 @@ export default function EcosystemHero() {
 
   return (
     <section className="relative pt-28 lg:pt-40 pb-20 lg:pb-28 overflow-hidden" id="top">
+      {/* deep-space field: nebula clouds, milky-way band, layered stars, constellation */}
+      <HeroSpaceField />
       {/* the real logo artwork, large and soft, as a hero backdrop */}
       <img
         src={LOGO_512}

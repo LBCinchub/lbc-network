@@ -141,3 +141,25 @@
     @apply border border-white/10 bg-white/[0.03] backdrop-blur-md;
   }
 }
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Subtle star twinkle for the space wallpaper. Only ever animates when
+   the user has NOT requested reduced motion (the global reduced-motion
+   guard in the base layer also collapses it as a backstop). Duration
+   and delay are set per-star via inline style. */
+@media (prefers-reduced-motion: no-preference) {
+  .star-twinkle {
+    animation-name: star-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}

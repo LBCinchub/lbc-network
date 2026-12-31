@@ -27,7 +27,7 @@ export default function Home() {
       <SiteNav />
       <FloatingChat />
 
-      {/* logo-derived wallpaper: layered palette glows + node motif */}
+      {/* deep-space wallpaper: calm starfield + nebula glows + faint node motif */}
       <SiteBackground />
 
       <main id="main" className="relative z-10">
