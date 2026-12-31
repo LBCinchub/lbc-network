@@ -21,7 +21,7 @@ export default function LbcLogo({ size = 'md', className = '', priority = false 
       decoding={priority ? 'sync' : 'async'}
       loading={priority ? 'eager' : 'lazy'}
       draggable="false"
-      className={`object-contain shrink-0 rounded-lg bg-[#0a0a0a] ${className}`}
+      className={`object-contain shrink-0 rounded-lg bg-[#060A06] ${className}`}
       style={{ width: px, height: px, padding: clearSpace }}
     />
   );

@@ -25,15 +25,15 @@ export default function FamilyTree() {
   const isHttp = selected?.href.startsWith('http');
 
   return (
-    <section id="ecosystem" className="relative z-10 py-24 lg:py-32">
+    <section id="ecosystem" className="relative z-10 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-20" />
+        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-14" />
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-3">
+          <p className="text-sm uppercase tracking-[0.2em] text-[#39FF14]/70 mb-3">
             LBC ECOSYSTEM
           </p>
           <h2 className="text-3xl lg:text-5xl font-bold text-white mb-4">
@@ -59,7 +59,7 @@ export default function FamilyTree() {
                   aria-pressed={filter === f.key}
                   className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors min-h-[36px] ${
                     filter === f.key
-                      ? 'bg-violet-500/20 text-violet-200 border border-violet-400/30'
+                      ? 'bg-[#39FF14]/15 text-[#B4FFA3] border border-[#39FF14]/35'
                       : 'text-white/50 hover:text-white/80 border border-transparent'
                   }`}
                 >
@@ -71,14 +71,14 @@ export default function FamilyTree() {
               <span className="flex items-center gap-1.5 text-white/50">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: '#4ADE80' }}
+                  style={{ background: '#39FF14' }}
                 />{' '}
                 LIVE
               </span>
               <span className="flex items-center gap-1.5 text-white/50">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: '#60A5FA' }}
+                  style={{ background: '#4ADE80' }}
                 />{' '}
                 BUILDING
               </span>
@@ -111,7 +111,7 @@ export default function FamilyTree() {
                       className="w-2.5 h-2.5 rounded-full"
                       style={{
                         background:
-                          selected.status === 'LIVE' ? '#4ADE80' : '#60A5FA',
+                          selected.status === 'LIVE' ? '#39FF14' : '#4ADE80',
                       }}
                     />
                     <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">
@@ -150,8 +150,8 @@ export default function FamilyTree() {
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-bold mb-4 self-start"
                     style={{
-                      borderColor: selected.status === 'LIVE' ? '#4ADE80' : '#60A5FA',
-                      color: selected.status === 'LIVE' ? '#4ADE80' : '#60A5FA',
+                      borderColor: selected.status === 'LIVE' ? '#39FF14' : '#4ADE80',
+                      color: selected.status === 'LIVE' ? '#39FF14' : '#4ADE80',
                     }}
                   >
                     {selected.status}
@@ -161,7 +161,7 @@ export default function FamilyTree() {
                       href={selected.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white text-sm font-semibold transition-all min-h-[44px]"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-[#39FF14] hover:bg-[#55FF38] text-[#05130A] text-sm font-semibold transition-all min-h-[44px]"
                     >
                       Visit Site <ExternalLink className="w-4 h-4" />
                     </a>

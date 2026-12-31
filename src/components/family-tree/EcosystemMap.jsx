@@ -11,16 +11,16 @@ function tierFor(n) {
       cls: 'w-52 md:w-64 lg:w-72 min-h-[124px] px-3 py-4',
       icon: 'w-7 h-7',
       title: 'text-lg',
-      border: 'border-violet-400/50',
-      grad: 'from-violet-600/25 to-blue-600/25',
+      border: 'border-[#39FF14]/60',
+      grad: 'from-[#39FF14]/25 to-[#39FF14]/5',
     };
   if (n.level === 2)
     return {
       cls: 'w-44 md:w-52 lg:w-60 min-h-[108px] px-3 py-4',
       icon: 'w-6 h-6',
       title: 'text-base',
-      border: 'border-blue-400/50',
-      grad: 'from-blue-600/25 to-cyan-600/25',
+      border: 'border-green-400/50',
+      grad: 'from-green-600/25 to-[#39FF14]/10',
     };
   if (n.level === 3)
     return {
@@ -182,7 +182,7 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
       else if (conn.type === 'spine3') active = anyEmergingRelated;
     }
     if (childMis) return { stroke: 'rgba(255,255,255,0.08)', width: 1 };
-    if (active) return { stroke: '#A78BFA', width: 2 };
+    if (active) return { stroke: '#39FF14', width: 2 };
     if (related) return { stroke: 'rgba(255,255,255,0.1)', width: 1 };
     return { stroke: 'rgba(255,255,255,0.28)', width: 1 };
   };
@@ -215,12 +215,12 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
           transition: 'opacity 0.3s, transform 0.3s, border-color 0.3s',
         }}
         className={`group relative ${tier.cls} rounded-2xl border ${
-          selected ? 'border-violet-400 ring-2 ring-violet-400/40' : tier.border
-        } bg-gradient-to-br ${tier.grad} hover:border-violet-400/60 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 flex flex-col items-center justify-center text-center cursor-pointer`}
+          selected ? 'border-[#39FF14] ring-2 ring-[#39FF14]/40' : tier.border
+        } bg-gradient-to-br ${tier.grad} hover:border-[#39FF14]/60 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 flex flex-col items-center justify-center text-center cursor-pointer`}
       >
         <span
           className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full"
-          style={{ background: n.status === 'LIVE' ? '#4ADE80' : '#60A5FA' }}
+          style={{ background: n.status === 'LIVE' ? '#39FF14' : '#4ADE80' }}
           aria-hidden="true"
         />
         <Icon className={`${tier.icon} text-white/70 mb-2`} />
@@ -268,7 +268,7 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
                   <circle
                     key={`dot-${conn.id}`}
                     r={2.6}
-                    fill="#C4B5FD"
+                    fill="#8AFF70"
                     opacity={0.85}
                   >
                     <animateMotion

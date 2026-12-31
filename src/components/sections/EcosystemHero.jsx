@@ -15,7 +15,7 @@ export default function EcosystemHero() {
     <section className="relative pt-28 lg:pt-40 pb-20 lg:pb-28" id="top">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal y={32}>
-          <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-white/40 mb-5">
+          <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-[#39FF14]/80 mb-5">
             LBC NETWORK INC. · OTTAWA, CANADA
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-white max-w-4xl">
@@ -30,14 +30,14 @@ export default function EcosystemHero() {
           <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:items-center">
             <a
               href="#ecosystem"
-              className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60"
+              className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full bg-[#39FF14] hover:bg-[#55FF38] text-[#05130A] text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
             >
               Explore the Ecosystem
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full border border-white/15 text-white/80 hover:text-white hover:bg-white/5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60"
+              className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full border border-white/15 text-white/80 hover:text-white hover:bg-white/5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
             >
               Work With LBC
             </a>
@@ -45,7 +45,7 @@ export default function EcosystemHero() {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 h-12 text-sm text-white/50 hover:text-white/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 rounded-md"
+              className="inline-flex items-center gap-1.5 px-2 h-12 text-sm text-white/50 hover:text-white/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 rounded-md"
             >
               View on GitHub <Github className="w-4 h-4" />
             </a>
@@ -74,7 +74,7 @@ export default function EcosystemHero() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 rounded"
+                  className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 rounded"
                 >
                   {content}
                 </a>
