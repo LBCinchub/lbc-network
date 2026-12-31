@@ -4,18 +4,18 @@ import Reveal from './Reveal';
 import { partners, activeClientCount } from '@/data/ecosystem';
 
 const TAG_STYLES = {
-  'Active Client': 'border-green-400/30 text-green-400',
-  'Active Profile': 'border-violet-400/30 text-violet-400',
+  'Active Client': 'border-[#39FF14]/30 text-[#39FF14]',
+  'Active Profile': 'border-lime-400/30 text-lime-400',
 };
 
-const COLOR_DOT = { green: '#4ADE80', violet: '#A78BFA', blue: '#60A5FA' };
+const COLOR_DOT = { green: '#39FF14', lime: '#84CC16', mint: '#4ADE80' };
 
 export default function Partners() {
   return (
-    <section id="partners" className="relative z-10 py-16 lg:py-24">
+    <section id="partners" className="relative z-10 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-3">Partners & Clients</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#39FF14]/80 mb-3">Partners & Clients</p>
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">
             Who LBC works with
           </h2>
@@ -38,7 +38,7 @@ export default function Partners() {
                 <div className="flex items-center gap-2 mb-3">
                   <span
                     className="w-2 h-2 rounded-full"
-                    style={{ background: COLOR_DOT[p.color] || '#60A5FA' }}
+                    style={{ background: COLOR_DOT[p.color] || '#4ADE80' }}
                     aria-hidden="true"
                   />
                   <span
@@ -56,7 +56,7 @@ export default function Partners() {
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300 hover:text-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 rounded self-start"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8AFF70] hover:text-[#B4FFA3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 rounded self-start"
                   >
                     Visit site <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>

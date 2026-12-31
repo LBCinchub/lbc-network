@@ -49,11 +49,11 @@ export const liveProductCount = liveProducts.length;
 // Partners / clients — appear ONLY here, never in Family Tree or product counts.
 // Colosseum intentionally removed per owner instruction.
 export const partners = [
-  { name: 'Haj Rims & Tires', tag: 'Active Profile', description: 'Automotive rims & tires — part of the LBC Network active roster.', href: null, color: 'blue' },
+  { name: 'Haj Rims & Tires', tag: 'Active Profile', description: 'Automotive rims & tires — part of the LBC Network active roster.', href: null, color: 'mint' },
   { name: 'Belal Auto Services', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'green' },
-  { name: 'AKA Auto Group', tag: 'Active Client', description: 'Automotive group client of LBC Network.', href: null, color: 'violet' },
-  { name: 'Terry Fox Auto', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'violet' },
-  { name: 'Al Radi Home', tag: 'Active Client', description: 'Luxury furniture and home lifestyle client of LBC Network.', href: 'https://alradihome.ca', color: 'blue' },
+  { name: 'AKA Auto Group', tag: 'Active Client', description: 'Automotive group client of LBC Network.', href: null, color: 'lime' },
+  { name: 'Terry Fox Auto', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'lime' },
+  { name: 'Al Radi Home', tag: 'Active Client', description: 'Luxury furniture and home lifestyle client of LBC Network.', href: 'https://alradihome.ca', color: 'mint' },
 ];
 
 export const activeClientCount = partners.filter((p) => p.tag === 'Active Client').length;
