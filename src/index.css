@@ -4,85 +4,140 @@
 
 @layer base {
   :root {
-    --background: 105 30% 98.5%;
-    --foreground: 125 35% 6%;
-    --card: 110 25% 99%;
-    --card-foreground: 125 35% 6%;
-    --popover: 110 25% 99%;
-    --popover-foreground: 125 35% 6%;
-    --primary: 111 100% 54%;
-    --primary-foreground: 125 65% 5%;
-    --secondary: 110 35% 93%;
-    --secondary-foreground: 125 35% 8%;
-    --muted: 110 25% 93%;
-    --muted-foreground: 115 12% 38%;
-    --accent: 111 65% 88%;
-    --accent-foreground: 125 45% 10%;
+    --background: 210 40% 98.5%;
+    --foreground: 222 45% 8%;
+    --card: 210 35% 99.5%;
+    --card-foreground: 222 45% 8%;
+    --popover: 210 35% 99.5%;
+    --popover-foreground: 222 45% 8%;
+    --primary: 212 92% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 222 40% 12%;
+    --muted: 214 28% 93%;
+    --muted-foreground: 218 14% 38%;
+    --accent: 271 65% 92%;
+    --accent-foreground: 271 55% 28%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 110 22% 87%;
-    --input: 110 22% 87%;
-    --ring: 111 90% 38%;
-    --chart-1: 111 95% 42%;
-    --chart-2: 142 70% 36%;
-    --chart-3: 88 80% 38%;
-    --chart-4: 160 60% 32%;
-    --chart-5: 72 85% 40%;
+    --border: 214 24% 86%;
+    --input: 214 24% 86%;
+    --ring: 212 92% 45%;
+    --chart-1: 212 92% 45%;
+    --chart-2: 271 80% 50%;
+    --chart-3: 26 92% 48%;
+    --chart-4: 190 80% 36%;
+    --chart-5: 199 90% 45%;
     --radius: 0.5rem;
-    --sidebar-background: 110 25% 97%;
-    --sidebar-foreground: 125 25% 15%;
-    --sidebar-primary: 111 100% 54%;
-    --sidebar-primary-foreground: 125 65% 5%;
-    --sidebar-accent: 111 55% 90%;
-    --sidebar-accent-foreground: 125 40% 10%;
-    --sidebar-border: 110 22% 88%;
-    --sidebar-ring: 111 90% 38%;
+    --sidebar-background: 210 35% 97%;
+    --sidebar-foreground: 222 30% 15%;
+    --sidebar-primary: 212 92% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 271 60% 92%;
+    --sidebar-accent-foreground: 271 50% 25%;
+    --sidebar-border: 214 24% 87%;
+    --sidebar-ring: 212 92% 45%;
   }
 
   .dark {
-    --background: 120 25% 3%;
-    --foreground: 110 15% 97%;
-    --card: 120 18% 5.5%;
-    --card-foreground: 110 15% 97%;
-    --popover: 120 18% 5%;
-    --popover-foreground: 110 15% 97%;
-    --primary: 111 100% 54%;
-    --primary-foreground: 125 65% 5%;
-    --secondary: 115 18% 11%;
-    --secondary-foreground: 110 15% 96%;
-    --muted: 115 14% 11%;
-    --muted-foreground: 110 10% 66%;
-    --accent: 118 30% 13%;
-    --accent-foreground: 111 95% 78%;
+    --background: 222 47% 4%;
+    --foreground: 210 20% 97%;
+    --card: 222 40% 6.5%;
+    --card-foreground: 210 20% 97%;
+    --popover: 222 42% 6%;
+    --popover-foreground: 210 20% 97%;
+    --primary: 213 95% 58%;
+    --primary-foreground: 222 65% 6%;
+    --secondary: 222 28% 12%;
+    --secondary-foreground: 210 18% 95%;
+    --muted: 222 24% 12%;
+    --muted-foreground: 215 14% 68%;
+    --accent: 271 55% 15%;
+    --accent-foreground: 271 90% 80%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 115 16% 14%;
-    --input: 115 16% 14%;
-    --ring: 111 100% 54%;
-    --chart-1: 111 100% 54%;
-    --chart-2: 142 75% 45%;
-    --chart-3: 88 85% 50%;
-    --chart-4: 160 65% 40%;
-    --chart-5: 72 90% 55%;
-    --sidebar-background: 120 20% 4.5%;
-    --sidebar-foreground: 110 15% 95%;
-    --sidebar-primary: 111 100% 54%;
-    --sidebar-primary-foreground: 125 65% 5%;
-    --sidebar-accent: 118 25% 11%;
-    --sidebar-accent-foreground: 110 15% 95%;
-    --sidebar-border: 115 16% 13%;
-    --sidebar-ring: 111 100% 54%;
+    --border: 220 24% 15%;
+    --input: 220 24% 15%;
+    --ring: 213 95% 58%;
+    --chart-1: 212 92% 55%;
+    --chart-2: 271 85% 62%;
+    --chart-3: 26 95% 56%;
+    --chart-4: 190 85% 45%;
+    --chart-5: 199 90% 60%;
+    --sidebar-background: 222 45% 4.5%;
+    --sidebar-foreground: 210 18% 95%;
+    --sidebar-primary: 213 95% 58%;
+    --sidebar-primary-foreground: 222 65% 6%;
+    --sidebar-accent: 271 45% 13%;
+    --sidebar-accent-foreground: 210 18% 95%;
+    --sidebar-border: 220 24% 14%;
+    --sidebar-ring: 213 95% 58%;
   }
 }
-
-
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(46, 155, 255, 0.35);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05080f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(220 24% 22%);
+    border-radius: 8px;
+    border: 2px solid #05080f;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Rich display text in the LBC logo palette: azure -> violet -> warm.
+     Sampled from the owner-approved logo artwork. */
+  .text-gradient-brand {
+    background-image: linear-gradient(
+      94deg,
+      #7db9ff 0%,
+      #2e9bff 32%,
+      #a34fe0 66%,
+      #f08a1d 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Frosted glass surface for panels floating over the site wallpaper. */
+  .glass-panel {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-md;
   }
 }

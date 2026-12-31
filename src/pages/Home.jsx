@@ -1,5 +1,6 @@
 import React from 'react';
 import SiteNav from '@/components/SiteNav';
+import SiteBackground from '@/components/SiteBackground';
 import FloatingChat from '@/components/FloatingChat';
 import FamilyTree from '@/components/FamilyTree';
 import EcosystemHero from '@/components/sections/EcosystemHero';
@@ -15,7 +16,7 @@ import LbcLogo from '@/components/LbcLogo';
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen bg-[#060A06] text-white overflow-x-hidden">
+    <div id="top" className="min-h-screen bg-[#05080F] text-white overflow-x-hidden">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold"
@@ -26,11 +27,8 @@ export default function Home() {
       <SiteNav />
       <FloatingChat />
 
-      {/* subtle ambient motif */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-[-15%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#39FF14]/[0.07] blur-3xl" />
-        <div className="absolute bottom-[-15%] left-[-10%] w-[400px] h-[400px] rounded-full bg-[#39FF14]/[0.04] blur-3xl" />
-      </div>
+      {/* logo-derived wallpaper: layered palette glows + node motif */}
+      <SiteBackground />
 
       <main id="main" className="relative z-10">
         <EcosystemHero />
@@ -46,7 +44,7 @@ export default function Home() {
       <footer className="relative z-10 border-t border-white/10 py-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="flex flex-col items-center md:items-start gap-2 text-center md:text-left">
-            <LbcLogo size="md" />
+            <LbcLogo size="xl" />
             <p className="text-white/40 text-sm font-semibold">LBC Network Inc.</p>
             <p className="text-white/30 text-xs">Ottawa, Canada</p>
             <p className="text-white/25 text-xs">&copy; {new Date().getFullYear()} LBC Network Inc.</p>
@@ -57,7 +55,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LBC Network on X"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
             >
               <X className="w-4 h-4" />
             </a>
@@ -66,7 +64,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LBC Network on Telegram"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
             >
               <Send className="w-4 h-4" />
             </a>
@@ -75,7 +73,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LBC Network on GitHub"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
             >
               <Github className="w-4 h-4" />
             </a>

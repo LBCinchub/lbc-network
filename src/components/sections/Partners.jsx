@@ -4,20 +4,20 @@ import Reveal from './Reveal';
 import { partners, activeClientCount } from '@/data/ecosystem';
 
 const TAG_STYLES = {
-  'Active Client': 'border-[#39FF14]/30 text-[#39FF14]',
-  'Active Profile': 'border-lime-400/30 text-lime-400',
+  'Active Client': 'border-[#2E9BFF]/30 text-[#2E9BFF]',
+  'Active Profile': 'border-[#F08A1D]/30 text-[#F5A83D]',
 };
 
-const COLOR_DOT = { green: '#39FF14', lime: '#84CC16', mint: '#4ADE80' };
+const COLOR_DOT = { green: '#2E9BFF', lime: '#F08A1D', mint: '#17A398' };
 
 export default function Partners() {
   return (
     <section id="partners" className="relative z-10 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#39FF14]/80 mb-3">Partners & Clients</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#2E9BFF]/80 mb-3">Partners & Clients</p>
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">
-            Who LBC works with
+            Who <span className="text-gradient-brand">LBC</span> works with
           </h2>
           <p className="text-white/45 max-w-2xl mb-10">
             A focused roster of active clients and profiles across the LBC Network. These are
@@ -38,7 +38,7 @@ export default function Partners() {
                 <div className="flex items-center gap-2 mb-3">
                   <span
                     className="w-2 h-2 rounded-full"
-                    style={{ background: COLOR_DOT[p.color] || '#4ADE80' }}
+                    style={{ background: COLOR_DOT[p.color] || '#A34FE0' }}
                     aria-hidden="true"
                   />
                   <span
@@ -56,7 +56,7 @@ export default function Partners() {
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8AFF70] hover:text-[#B4FFA3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 rounded self-start"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#7DB9FF] hover:text-[#A8D4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded self-start"
                   >
                     Visit site <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
