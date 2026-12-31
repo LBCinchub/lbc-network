@@ -4,9 +4,9 @@ import Reveal from './Reveal';
 import { liveProducts, buildingProducts, nextProducts } from '@/data/ecosystem';
 
 const STATUS = {
-  LIVE: { dot: '#39FF14', text: 'text-[#39FF14]', border: 'border-[#39FF14]/30' },
-  BUILDING: { dot: '#4ADE80', text: 'text-green-400', border: 'border-green-400/30' },
-  NEXT: { dot: '#84CC16', text: 'text-lime-400', border: 'border-lime-400/30' },
+  LIVE: { dot: '#2E9BFF', text: 'text-[#2E9BFF]', border: 'border-[#2E9BFF]/30' },
+  BUILDING: { dot: '#A34FE0', text: 'text-[#C084FC]', border: 'border-[#A34FE0]/30' },
+  NEXT: { dot: '#F08A1D', text: 'text-[#F5A83D]', border: 'border-[#F08A1D]/30' },
 };
 
 function Card({ p }) {
@@ -35,7 +35,7 @@ function Card({ p }) {
             href={p.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8AFF70] hover:text-[#B4FFA3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 rounded"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7DB9FF] hover:text-[#A8D4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded"
           >
             Visit <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
@@ -54,8 +54,8 @@ export default function LiveNow() {
     <section className="relative z-10 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#39FF14]/80 mb-3">Status</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">What is live now</h2>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#2E9BFF]/80 mb-3">Status</p>
+          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">What is <span className="text-gradient-brand">live now</span></h2>
           <p className="text-white/45 max-w-2xl mb-10">
             Shipped products are separate from the roadmap. Here is the honest split of what
             is live today versus what is building or planned.
@@ -63,8 +63,8 @@ export default function LiveNow() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="text-xs uppercase tracking-widest text-[#39FF14]/90 mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#39FF14]" /> Live today
+          <p className="text-xs uppercase tracking-widest text-[#2E9BFF]/90 mb-4 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2E9BFF]" /> Live today
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
             {liveProducts.map((p) => (
@@ -74,8 +74,8 @@ export default function LiveNow() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <p className="text-xs uppercase tracking-widest text-green-400/80 mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400" /> Building
+          <p className="text-xs uppercase tracking-widest text-[#C084FC]/80 mb-4 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A34FE0]" /> Building
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
             {buildingProducts.map((p) => (
@@ -85,8 +85,8 @@ export default function LiveNow() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p className="text-xs uppercase tracking-widest text-lime-400/80 mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime-400" /> Planned (next)
+          <p className="text-xs uppercase tracking-widest text-[#F5A83D]/80 mb-4 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F08A1D]" /> Planned (next)
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {nextProducts.map((p) => (

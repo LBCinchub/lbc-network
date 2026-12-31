@@ -46,16 +46,18 @@ export default function SiteNav() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-[#060A06]/80 backdrop-blur border-b border-white/10' : 'bg-transparent'
+        scrolled ? 'bg-[#05080F]/80 backdrop-blur border-b border-white/10' : 'bg-transparent'
       }`}
     >
       <nav
-        className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between"
+        className={`max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between transition-all duration-300 ${
+          scrolled ? 'h-16' : 'h-20'
+        }`}
         aria-label="Primary"
       >
-        <a href="#top" className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 rounded-lg px-1">
-          <LbcLogo size="sm" priority />
-          <span className="text-base font-semibold tracking-tight text-white">LBC Network</span>
+        <a href="#top" className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded-lg px-1">
+          <LbcLogo size={scrolled ? 'navc' : 'lg'} priority />
+          <span className="text-lg font-semibold tracking-tight text-white">LBC Network</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-1">
@@ -63,7 +65,7 @@ export default function SiteNav() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="px-3 py-2 text-sm text-white/60 hover:text-white transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+                className="px-3 py-2 text-sm text-white/60 hover:text-white transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
               >
                 {l.label}
               </a>
@@ -77,13 +79,13 @@ export default function SiteNav() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View LBC Network on GitHub"
-            className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/60 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+            className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/60 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
           >
             <Github className="w-4 h-4" />
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-4 h-9 rounded-lg bg-white/5 border border-white/10 text-sm text-white/80 hover:bg-white/10 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+            className="inline-flex items-center gap-1.5 px-4 h-9 rounded-lg bg-white/5 border border-white/10 text-sm text-white/80 hover:bg-white/10 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
           >
             Work With LBC <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
@@ -96,7 +98,7 @@ export default function SiteNav() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+          className="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -106,7 +108,7 @@ export default function SiteNav() {
         <div
           ref={panelRef}
           id="mobile-menu"
-          className="md:hidden bg-[#060A06]/95 backdrop-blur border-b border-white/10"
+          className="md:hidden bg-[#05080F]/95 backdrop-blur border-b border-white/10"
         >
           <ul className="px-6 py-3 flex flex-col">
             {LINKS.map((l, i) => (
@@ -115,7 +117,7 @@ export default function SiteNav() {
                   ref={i === 0 ? firstLinkRef : undefined}
                   href={l.href}
                   onClick={handleNav}
-                  className="block min-h-[44px] py-3 text-base text-white/80 hover:text-white border-b border-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60 rounded-md"
+                  className="block min-h-[44px] py-3 text-base text-white/80 hover:text-white border-b border-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded-md"
                 >
                   {l.label}
                 </a>
@@ -135,7 +137,7 @@ export default function SiteNav() {
             <a
               href="#contact"
               onClick={handleNav}
-              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-[#39FF14] hover:bg-[#55FF38] text-[#05130A] text-sm font-semibold transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-[#2E9BFF] hover:bg-[#57AEFF] text-[#03101F] text-sm font-semibold transition-colors"
             >
               Work With LBC
             </a>

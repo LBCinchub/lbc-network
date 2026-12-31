@@ -33,11 +33,11 @@ export default function FamilyTree() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <p className="text-sm uppercase tracking-[0.2em] text-[#39FF14]/70 mb-3">
+          <p className="text-sm uppercase tracking-[0.2em] text-[#2E9BFF]/70 mb-3">
             LBC ECOSYSTEM
           </p>
           <h2 className="text-3xl lg:text-5xl font-bold text-white mb-4">
-            One network. Every layer connected.
+            One network. <span className="text-gradient-brand">Every layer connected.</span>
           </h2>
           <p className="text-white/45 max-w-2xl leading-relaxed mb-10">
             Explore how LBC Network connects protocol, intelligence, community,
@@ -59,7 +59,7 @@ export default function FamilyTree() {
                   aria-pressed={filter === f.key}
                   className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors min-h-[36px] ${
                     filter === f.key
-                      ? 'bg-[#39FF14]/15 text-[#B4FFA3] border border-[#39FF14]/35'
+                      ? 'bg-[#2E9BFF]/15 text-[#A8D4FF] border border-[#2E9BFF]/35'
                       : 'text-white/50 hover:text-white/80 border border-transparent'
                   }`}
                 >
@@ -71,14 +71,14 @@ export default function FamilyTree() {
               <span className="flex items-center gap-1.5 text-white/50">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: '#39FF14' }}
+                  style={{ background: '#2E9BFF' }}
                 />{' '}
                 LIVE
               </span>
               <span className="flex items-center gap-1.5 text-white/50">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: '#4ADE80' }}
+                  style={{ background: '#A34FE0' }}
                 />{' '}
                 BUILDING
               </span>
@@ -103,7 +103,7 @@ export default function FamilyTree() {
 
           {/* Detail panel (desktop only) */}
           {isDesktop && selected && (
-            <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:p-8">
+            <div className="mt-10 rounded-2xl glass-panel p-6 lg:p-8">
               <div className="flex flex-col lg:flex-row lg:items-start gap-6">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-3">
@@ -111,7 +111,7 @@ export default function FamilyTree() {
                       className="w-2.5 h-2.5 rounded-full"
                       style={{
                         background:
-                          selected.status === 'LIVE' ? '#39FF14' : '#4ADE80',
+                          selected.status === 'LIVE' ? '#2E9BFF' : '#A34FE0',
                       }}
                     />
                     <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">
@@ -150,8 +150,8 @@ export default function FamilyTree() {
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-bold mb-4 self-start"
                     style={{
-                      borderColor: selected.status === 'LIVE' ? '#39FF14' : '#4ADE80',
-                      color: selected.status === 'LIVE' ? '#39FF14' : '#4ADE80',
+                      borderColor: selected.status === 'LIVE' ? '#2E9BFF' : '#A34FE0',
+                      color: selected.status === 'LIVE' ? '#2E9BFF' : '#A34FE0',
                     }}
                   >
                     {selected.status}
@@ -161,7 +161,7 @@ export default function FamilyTree() {
                       href={selected.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-[#39FF14] hover:bg-[#55FF38] text-[#05130A] text-sm font-semibold transition-all min-h-[44px]"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-[#2E9BFF] hover:bg-[#57AEFF] text-[#03101F] text-sm font-semibold transition-all min-h-[44px]"
                     >
                       Visit Site <ExternalLink className="w-4 h-4" />
                     </a>

@@ -14,11 +14,11 @@ export default function LbcAi() {
     <section id="lbc-ai" className="relative z-10 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#39FF14]/80 mb-3 flex items-center gap-2">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#2E9BFF]/80 mb-3 flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5" /> LBC AI
           </p>
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">
-            One intelligence layer. Specialized across the ecosystem.
+            One <span className="text-gradient-brand">intelligence layer.</span> Specialized across the ecosystem.
           </h2>
           <p className="text-white/45 max-w-2xl mb-10">
             LBC AI powers property-specific assistance across LBC products — concierge,
@@ -38,7 +38,7 @@ export default function LbcAi() {
                     <Icon className="w-5 h-5 text-white/70" />
                   </span>
                   <h3 className="text-base font-semibold text-white">{r.name}</h3>
-                  <p className="text-xs uppercase tracking-widest text-[#8AFF70]/80 mt-1">{r.role}</p>
+                  <p className="text-xs uppercase tracking-widest text-[#7DB9FF]/80 mt-1">{r.role}</p>
                   <p className="text-sm text-white/55 mt-3 leading-relaxed">{r.detail}</p>
                 </>
               );
@@ -48,7 +48,7 @@ export default function LbcAi() {
                   href={r.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+                  className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
                 >
                   {Body}
                 </a>
@@ -56,7 +56,7 @@ export default function LbcAi() {
                 <a
                   key={r.name}
                   href={r.href}
-                  className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+                  className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
                 >
                   {Body}
                 </a>

@@ -15,7 +15,7 @@ export default function MobileTimeline({ filter }) {
   return (
     <div className="relative pl-8">
       <div
-        className="absolute left-[10px] top-2 bottom-2 w-px bg-gradient-to-b from-[#39FF14]/40 via-white/10 to-transparent"
+        className="absolute left-[10px] top-2 bottom-2 w-px bg-gradient-to-b from-[#2E9BFF]/40 via-white/10 to-transparent"
         aria-hidden="true"
       />
       <div className="space-y-8">
@@ -24,7 +24,7 @@ export default function MobileTimeline({ filter }) {
           return (
             <div key={level} className="relative">
               <div
-                className="absolute -left-[22px] top-1 w-3 h-3 rounded-full border-2 border-[#39FF14] bg-[#060A06]"
+                className="absolute -left-[22px] top-1 w-3 h-3 rounded-full border-2 border-[#2E9BFF] bg-[#05080F]"
                 aria-hidden="true"
               />
               <p className="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-3">
@@ -40,7 +40,7 @@ export default function MobileTimeline({ filter }) {
                     <div
                       key={n.id}
                       className={`rounded-2xl border ${
-                        isOpen ? 'border-[#39FF14]/50' : 'border-white/10'
+                        isOpen ? 'border-[#2E9BFF]/50' : 'border-white/10'
                       } bg-white/[0.03] overflow-hidden`}
                       style={{ opacity: mismatch ? 0.45 : 1 }}
                     >
@@ -62,7 +62,7 @@ export default function MobileTimeline({ filter }) {
                             <span
                               className="w-1.5 h-1.5 rounded-full shrink-0"
                               style={{
-                                background: n.status === 'LIVE' ? '#39FF14' : '#4ADE80',
+                                background: n.status === 'LIVE' ? '#2E9BFF' : '#A34FE0',
                               }}
                             />
                           </span>
@@ -100,8 +100,8 @@ export default function MobileTimeline({ filter }) {
                                   className="px-2 py-1 rounded-full border font-bold"
                                   style={{
                                     borderColor:
-                                      n.status === 'LIVE' ? '#39FF14' : '#4ADE80',
-                                    color: n.status === 'LIVE' ? '#39FF14' : '#4ADE80',
+                                      n.status === 'LIVE' ? '#2E9BFF' : '#A34FE0',
+                                    color: n.status === 'LIVE' ? '#2E9BFF' : '#A34FE0',
                                   }}
                                 >
                                   {n.status}
@@ -112,7 +112,7 @@ export default function MobileTimeline({ filter }) {
                                   href={n.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#8AFF70] hover:text-[#B4FFA3] min-h-[44px] py-2"
+                                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#7DB9FF] hover:text-[#A8D4FF] min-h-[44px] py-2"
                                 >
                                   Visit Site <ExternalLink className="w-3 h-3" />
                                 </a>

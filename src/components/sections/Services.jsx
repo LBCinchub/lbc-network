@@ -8,9 +8,9 @@ export default function Services() {
     <section className="relative z-10 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#39FF14]/80 mb-3">Capabilities</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#2E9BFF]/80 mb-3">Capabilities</p>
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">
-            Services delivered through LBC Hub
+            Services delivered through <span className="text-gradient-brand">LBC Hub</span>
           </h2>
           <p className="text-white/45 max-w-2xl mb-10">
             LBC offers a range of capabilities across commerce, operations, AI, and creative
@@ -44,13 +44,13 @@ export default function Services() {
             href={PORTAL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-full bg-white/5 border border-white/15 text-white/85 hover:bg-white/10 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+            className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-full bg-white/5 border border-white/15 text-white/85 hover:bg-white/10 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
           >
             Explore services <ArrowUpRight className="w-4 h-4" />
           </a>
           <a
             href={`mailto:${CONTACT.email}`}
-            className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-full bg-[#39FF14] hover:bg-[#55FF38] text-[#05130A] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]/60"
+            className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-full bg-[#2E9BFF] hover:bg-[#57AEFF] text-[#03101F] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
           >
             Discuss a project
           </a>

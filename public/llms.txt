@@ -1,0 +1,21 @@
+# LBC Network
+
+> LBC Network Inc. is an Ottawa-based technology company building infrastructure
+> for a connected digital economy — LBC Hub, LBC AI, LBC Auto and Solana-based
+> infrastructure.
+
+## Products
+
+- LBC Hub (https://LBC-HUB.COM): social marketplace and travel planner for the LBC community.
+- LBC AI (https://lbchub.site): AI builder and research workspace for the LBC ecosystem.
+- LBC Auto (https://lbchub.tech): shop management platform for auto service businesses.
+- $LBC Token: native utility token on Solana for the LBC ecosystem.
+
+## Company
+
+- Legal name: LBC Network Inc.
+- Location: Ottawa, Canada
+- Founder: Mokhtar Tarek Samara
+- GitHub: https://github.com/LBCinchub
+- X: https://x.com/LBC_FOUNDER
+- Telegram: https://t.me/LBCHUBofficial

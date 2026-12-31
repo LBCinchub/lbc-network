@@ -78,7 +78,7 @@ export default function FloatingChat() {
         onClick={() => setIsOpen((v) => !v)}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close LBC AI chat' : 'Open LBC AI chat'}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 flex items-center justify-center shadow-lg shadow-violet-500/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#7510C9] to-[#0A74EA] hover:from-[#8B2BE2] hover:to-[#1B86F0] flex items-center justify-center shadow-lg shadow-[#7510C9]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
       >
         {isOpen ? <X className="w-6 h-6 text-white" /> : <MessageCircle className="w-6 h-6 text-white" />}
       </button>
@@ -89,11 +89,11 @@ export default function FloatingChat() {
           aria-modal="true"
           aria-label="LBC AI chat"
           ref={panelRef}
-          className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] max-w-[400px] rounded-2xl bg-[#0f0f0f] border border-white/10 shadow-2xl flex flex-col overflow-hidden"
+          className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] max-w-[400px] rounded-2xl bg-[#070B14]/95 backdrop-blur-md border border-white/10 shadow-2xl flex flex-col overflow-hidden"
           style={{ maxHeight: 'min(70vh, 560px)' }}
         >
           <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-violet-300" />
+            <Sparkles className="w-4 h-4 text-[#C084FC]" />
             <h3 className="text-white text-sm font-semibold">LBC AI</h3>
             <span className="ml-auto text-[11px] text-white/35">Ecosystem navigator</span>
           </div>
@@ -104,7 +104,7 @@ export default function FloatingChat() {
                 <div
                   className={`max-w-[85%] rounded-xl px-3.5 py-2 text-sm leading-relaxed ${
                     m.role === 'user'
-                      ? 'bg-violet-600 text-white'
+                      ? 'bg-[#0A74EA] text-white'
                       : 'bg-white/5 text-white/80 border border-white/10'
                   }`}
                 >
@@ -128,7 +128,7 @@ export default function FloatingChat() {
                   key={g}
                   type="button"
                   onClick={() => send(g)}
-                  className="px-3 py-1.5 min-h-[36px] rounded-full border border-white/10 bg-white/[0.03] text-[11px] text-white/65 hover:text-white hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60"
+                  className="px-3 py-1.5 min-h-[36px] rounded-full border border-white/10 bg-white/[0.03] text-[11px] text-white/65 hover:text-white hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
                 >
                   {g}
                 </button>
@@ -149,13 +149,13 @@ export default function FloatingChat() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about LBC..."
               disabled={isLoading}
-              className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm placeholder-white/30 focus:outline-none focus:border-violet-500/50 disabled:opacity-50"
+              className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#2E9BFF]/60 disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label="Send message"
-              className="w-10 h-10 shrink-0 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60"
+              className="w-10 h-10 shrink-0 rounded-lg bg-[#0A74EA] hover:bg-[#1B86F0] disabled:opacity-50 text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
             >
               <Send className="w-4 h-4" />
             </button>
