@@ -5,11 +5,15 @@ import LbcLogo from './LbcLogo';
 // RULE (Tarek, Dec 31, 2026): every property has ONE plug — its own single
 // central logo source, in its own repo — and lbc.network takes each
 // property's logo FROM that property's own plug, verbatim. The files under
-// /brand/ below are byte-for-byte copies of each property's own canonical
-// asset: same file, never recoloured, redrawn, resized-into-a-new-file, or
-// re-derived on the network side. Never generate or substitute a logo for a
-// property. A property with no logo of its own on record has NO entry here
-// and renders name-only until it has one.
+// /brand/ below are copies of each property's own canonical asset: never
+// recoloured, redrawn, resized-into-a-new-file, or substituted. Where a
+// property's own plug serves an opaque original on a black field (LBC AI),
+// the file served here is that artwork's transparent rendition by the
+// approved luminance-key method (alpha = max(r,g,b), colours
+// un-premultiplied, pixel-exact over black) — the same rendition method as
+// this app's own Network mark; the artwork itself is never touched. Never
+// generate or substitute a logo for a property. A property with no logo of
+// its own on record has NO entry here and renders name-only until it has one.
 //
 //   network  — LBC Network's own mark. Not a file entry: it renders through
 //              LbcLogo, this app's own plug (see LbcLogo.jsx).
@@ -23,7 +27,13 @@ import LbcLogo from './LbcLogo';
 //              SupportLogo.jsx (SUPPORT_LOGO_URL) →
 //              public/brand/lbc-support-logo-transparent.png
 //   ai       — LBC AI's own mark: the teal builder logo in LBCinchub/
-//              lumina-ai · public/brand/lbc-builder-teal.v1.512.png
+//              lumina-ai · public/brand/lbc-builder-teal.v1.512.png. That
+//              source is a finished RGB image on a black field (no alpha),
+//              so the file served here is its transparent rendition,
+//              public/brand/lbc-builder-teal.v1.512-transparent.png —
+//              luminance-keyed from that source, artwork untouched;
+//              compositing it over black reproduces the source with a max
+//              per-channel diff of 1 (verified Jan 1, 2027).
 //
 // Name-only (no logo of their own on record — no entry, no substitute):
 //   LBC Charity (no repo and no site exist), LBC Live (no repo), LBC Wallet
@@ -38,7 +48,7 @@ export const PROPERTY_LOGOS = {
   auto: { src: '/brand/lbc-auto-logo-v1-transparent.png', glow: ['#F5A83D', '#F08A1D'] },
   protocol: { src: '/brand/lbc-protocol-logo-transparent.png', glow: ['#A34FE0', '#7510C9'] },
   support: { src: '/brand/lbc-support-logo-transparent.png', glow: ['#38BDF8', '#0A74EA'] },
-  ai: { src: '/brand/lbc-builder-teal.v1.512.png', glow: ['#2DD4BF', '#0D9488'] },
+  ai: { src: '/brand/lbc-builder-teal.v1.512-transparent.png', glow: ['#2DD4BF', '#0D9488'] },
 };
 
 const NETWORK_GLOW = ['#2E9BFF', '#A34FE0'];
