@@ -1,12 +1,11 @@
 import React from 'react';
 import { ArrowRight, Github } from 'lucide-react';
 import Reveal from './Reveal';
-import LbcLogo from '@/components/LbcLogo';
+import LbcLogo, { LBC_LOGO_512 } from '@/components/LbcLogo';
 import { HeroSpaceField } from '@/components/SiteBackground';
 import { activeClientCount, liveProductCount, GITHUB_URL } from '@/data/ecosystem';
 
-const LOGO_512 =
-  'https://base44.app/api/apps/699cff0a14d0376abefd6bc9/files/mp/public/699cff0a14d0376abefd6bc9/bafd4a47c_lbc-network-icon-512.png?v=1';
+const LOGO_512 = LBC_LOGO_512;
 
 export default function EcosystemHero() {
   const stats = [

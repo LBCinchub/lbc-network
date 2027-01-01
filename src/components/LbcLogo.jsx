@@ -1,30 +1,25 @@
 import React from 'react';
 
-// Owner-approved multicolour connected-node radial logo with luminous centre on
-// black, derived from the exact approved PNG (1200x1200). No AI redraw,
-// recolour, crop, or substitution. Two renditions of the same approved
-// artwork are served: 256px for small sizes, 512px for large presentations
-// so the mark stays sharp when displayed big.
-const LOGO_256 =
-  'https://base44.app/api/apps/699cff0a14d0376abefd6bc9/files/mp/public/699cff0a14d0376abefd6bc9/b8b23f0ef_lbc-network-logo-256.png?v=1';
-const LOGO_512 =
-  'https://base44.app/api/apps/699cff0a14d0376abefd6bc9/files/mp/public/699cff0a14d0376abefd6bc9/bafd4a47c_lbc-network-icon-512.png?v=1';
+// Owner-approved multicolour connected-node radial logo with luminous centre,
+// derived from the exact approved PNG (1200x1200). No AI redraw, recolour,
+// crop, or substitution. Two renditions of the same approved artwork are
+// served: 256px for small sizes, 512px for large presentations so the mark
+// stays sharp when displayed big.
+//
+// The renditions served here are the approved artwork with its black
+// background field removed (alpha keyed from the artwork's own luminance and
+// colours un-premultiplied, so the mark's colours and shape are pixel-exact —
+// compositing them over black reproduces the approved original). With a true
+// transparent background the mark sits directly on the page wallpaper on every
+// surface, dark or light — no black box, and no blend modes or filters.
+export const LBC_LOGO_256 = '/brand/lbc-network-logo-256-transparent.png';
+export const LBC_LOGO_512 = '/brand/lbc-network-logo-512-transparent.png';
 
 const SIZES = { sm: 40, md: 48, navc: 56, lg: 64, xl: 112, hero: 248 };
 
-// Default presentation (`blend`): the artwork's baked-in black is made
-// transparent with mix-blend-mode: screen, so on the site's dark surfaces
-// the mark melts into the starfield wallpaper instead of sitting in a
-// visible black box. Screen blend is only safe on dark backgrounds — on a
-// light surface it would wash the mark out — so light-surface usages pass
-// blend={false} and keep the original black tile presentation.
-export default function LbcLogo({ size = 'md', className = '', priority = false, blend = true }) {
+export default function LbcLogo({ size = 'md', className = '', priority = false }) {
   const px = SIZES[size] || SIZES.md;
-  const src = px >= 112 ? LOGO_512 : LOGO_256;
-  // Intentional clear space around the mark, scaled with the optical size.
-  // Only the boxed (light-surface) presentation needs it; the blended
-  // presentation renders the artwork edge-to-edge at the same outer size.
-  const clearSpace = Math.max(2, Math.round(px * 0.07));
+  const src = px >= 112 ? LBC_LOGO_512 : LBC_LOGO_256;
   return (
     <img
       src={src}
@@ -34,14 +29,8 @@ export default function LbcLogo({ size = 'md', className = '', priority = false,
       decoding={priority ? 'sync' : 'async'}
       loading={priority ? 'eager' : 'lazy'}
       draggable="false"
-      className={`object-contain shrink-0 transition-all duration-300 ${
-        blend ? 'mix-blend-screen' : 'rounded-lg bg-[#05080F]'
-      } ${className}`}
-      style={
-        blend
-          ? { width: px, height: px }
-          : { width: px, height: px, padding: clearSpace }
-      }
+      className={`object-contain shrink-0 transition-all duration-300 ${className}`}
+      style={{ width: px, height: px }}
     />
   );
 }
