@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { usePrefersReducedMotion } from '@/components/family-tree/hooks';
 import ChatMascotScene from '@/components/chat-mascot/ChatMascotScene';
 import RobotIntro from '@/components/chat-mascot/RobotIntro';
+import { ROBOT_TRICKS, detectRobotTrick } from '@/components/chat-mascot/robotTricks';
 
 const GUIDED = [
   'What is live today?',
@@ -12,13 +13,15 @@ const GUIDED = [
 ];
 
 const WELCOME =
-  "Hi — I'm LBC Network. I can help you explore the whole LBC family: what's live, which product fits your needs, and how to work with us.";
+  "Hi — I'm LBC Network. I can help you explore the whole LBC family: what's live, which product fits your needs, and how to work with us. Psst — I'm also the little robot up top: tell me to run, jump, dance, or take a nap, and watch me go.";
 
 export default function FloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([{ id: 0, role: 'assistant', content: WELCOME }]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [trick, setTrick] = useState(null);
+  const trickTimerRef = useRef(null);
   const idRef = useRef(1);
   const openBtnRef = useRef(null);
   const panelRef = useRef(null);
@@ -46,9 +49,27 @@ export default function FloatingChat() {
     }
   }, [messages, isLoading]);
 
+  // Robot tricks: a simple command word in the visitor's message makes
+  // the mascot robot perform — locally, whatever the reply says. Never
+  // under reduced motion (the robot stays politely still).
+  const fireTrick = (text) => {
+    if (reduced) return;
+    const name = detectRobotTrick(text);
+    if (!name) return;
+    window.clearTimeout(trickTimerRef.current);
+    setTrick(name);
+    trickTimerRef.current = window.setTimeout(
+      () => setTrick(null),
+      ROBOT_TRICKS[name].duration,
+    );
+  };
+
+  useEffect(() => () => window.clearTimeout(trickTimerRef.current), []);
+
   const send = async (text) => {
     const content = (text ?? input).trim();
     if (!content || isLoading) return;
+    fireTrick(content);
     const userMsg = { id: idRef.current++, role: 'user', content };
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
@@ -94,7 +115,7 @@ export default function FloatingChat() {
           aria-label="Open LBC Network chat"
           className="fixed bottom-6 right-6 z-40 w-[92px] h-[76px] rounded-2xl overflow-hidden shadow-lg shadow-[#7510C9]/30 ring-1 ring-white/15 hover:ring-white/30 hover:scale-[1.03] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
         >
-          <ChatMascotScene variant="launcher" />
+          <ChatMascotScene variant="launcher" trick={trick} />
         </button>
       )}
 
@@ -107,7 +128,7 @@ export default function FloatingChat() {
           className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] max-w-[400px] rounded-2xl bg-[#070B14]/95 backdrop-blur-md border border-white/10 shadow-2xl flex flex-col overflow-hidden"
           style={{ maxHeight: 'min(70vh, 560px)' }}
         >
-          <ChatMascotScene variant="header" />
+          <ChatMascotScene variant="header" trick={trick} />
           <div className="px-4 py-3 border-b border-t border-white/10 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#C084FC]" />
             <h3 className="text-white text-sm font-semibold">LBC Network</h3>
