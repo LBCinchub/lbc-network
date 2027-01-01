@@ -48,7 +48,9 @@ export default function ChatMascotScene({ variant = 'header', trick = null }) {
         >
           <span className="mascot-core-glow" />
           <span className="relative inline-flex">
-            <LbcLogo size={isHeader ? 'lg' : 'sm'} />
+            {/* wall logo at ~1.5x the old scale (panel 64→96px,
+                launcher 40→56px) so the mark reads big behind the bot */}
+            <LbcLogo size={isHeader ? 96 : 56} />
           </span>
         </span>
       </div>
