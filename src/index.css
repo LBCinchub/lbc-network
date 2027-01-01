@@ -164,29 +164,41 @@
   }
 }
 
-/* ── LbcLogo breathing glow ─────────────────────────────────────────────
-   A slow, calm ~4s ease-in-out cycle: brightness swells and settles and a
-   soft halo in the logo's own azure #2E9BFF / violet #A34FE0 swells with
-   it — breathing light, in and out, never flashing. Applied by LbcLogo's
-   `breathe` prop to hero/header/footer/error placements only. Fully
-   disabled under prefers-reduced-motion. Values copied exactly from the
-   canonical Hub pass (hub-logo-breathe) — same mother palette. */
+/* ── LbcLogo breathing light ────────────────────────────────────────────
+   A slow, calm ~4s ease-in-out cycle. The LIGHT radiates from the CENTRE
+   of the mark outward — a bright radial core in the logo's own azure
+   #2E9BFF / violet #A34FE0 behind the artwork (.logo-center-glow, rendered
+   by LbcLogo's `breathe` prop and by PropertyMark for every property's own
+   logo in that logo's own colours) — the way the mother logo's own light
+   comes from its middle (Tarek, Dec 31, 2026). The artwork itself only
+   swells in brightness with the same breath; there is no flat outer halo.
+   Fully disabled under prefers-reduced-motion. */
 @keyframes lbc-logo-breathe {
   0%,
   100% {
-    filter: brightness(1)
-      drop-shadow(0 0 6px rgba(46, 155, 255, 0.35))
-      drop-shadow(0 0 14px rgba(163, 79, 224, 0.18));
+    filter: brightness(1);
   }
   50% {
-    filter: brightness(1.14)
-      drop-shadow(0 0 14px rgba(46, 155, 255, 0.6))
-      drop-shadow(0 0 28px rgba(163, 79, 224, 0.32));
+    filter: brightness(1.14);
+  }
+}
+@keyframes logo-center-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .lbc-logo-breathe {
     animation: lbc-logo-breathe 4s ease-in-out infinite;
+  }
+  .logo-center-glow {
+    animation: logo-center-glow 4s ease-in-out infinite;
   }
 }
 

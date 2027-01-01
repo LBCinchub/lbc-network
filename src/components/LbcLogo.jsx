@@ -34,10 +34,14 @@ export { SIZES as LBC_LOGO_SIZES };
 // an exact pixel number for callers that already size in px (PropertyMark,
 // the hero backdrop). decorative: render as a background mark (empty alt,
 // aria-hidden) instead of a labelled logo. loading: override the
-// priority-derived loading behaviour. breathe: opt-in breathing glow
+// priority-derived loading behaviour. breathe: opt-in breathing light
 // (see .lbc-logo-breathe in index.css) for hero/header/footer/error
 // placements — calm by default so dense grids (PropertyMark) and the
-// hero backdrop stay still, and off entirely under reduced-motion.
+// hero backdrop stay still, and off entirely under reduced-motion. When
+// breathing, the light radiates from the CENTRE of the mark outward — a
+// bright radial core in the logo's own azure/violet behind the artwork,
+// the way the mother logo's own light comes from its middle (Tarek,
+// Dec 31, 2026) — not a flat outer halo.
 export default function LbcLogo({
   size = 'md',
   className = '',
@@ -49,7 +53,7 @@ export default function LbcLogo({
 }) {
   const px = typeof size === 'number' ? size : SIZES[size] || SIZES.md;
   const src = px >= 112 ? LBC_LOGO_512 : LBC_LOGO_256;
-  return (
+  const img = (
     <img
       src={src}
       alt={decorative ? '' : 'LBC Network'}
@@ -60,7 +64,28 @@ export default function LbcLogo({
       loading={loading ?? (priority ? 'eager' : 'lazy')}
       draggable="false"
       className={`object-contain shrink-0 transition-all duration-300 ${breathe ? 'lbc-logo-breathe' : ''} ${className}`}
-      style={{ width: px, height: px, ...style }}
+      style={{ width: px, height: px, ...(breathe ? {} : style) }}
     />
+  );
+  if (!breathe) return img;
+  return (
+    <span
+      className="relative inline-flex shrink-0"
+      style={{ width: px, height: px, ...style }}
+    >
+      <span
+        aria-hidden="true"
+        className="logo-center-glow"
+        style={{
+          position: 'absolute',
+          inset: '-12%',
+          borderRadius: '9999px',
+          background:
+            'radial-gradient(circle at center, rgba(46,155,255,0.35) 0%, rgba(163,79,224,0.19) 42%, transparent 70%)',
+          pointerEvents: 'none',
+        }}
+      />
+      {img}
+    </span>
   );
 }

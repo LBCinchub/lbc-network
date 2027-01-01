@@ -5,6 +5,13 @@ import {
 // Single source of truth for the LBC ecosystem map.
 // Each property appears exactly once. No client/partner data lives here.
 // Status values are preserved from the prior component (LIVE / BUILDING).
+//
+// `logo` names the property's entry in PropertyMark's registry — the logo
+// copied verbatim from that property's OWN central logo source (its plug)
+// in its own repo. Properties with no logo of their own on record have NO
+// `logo` key and render name-only — never a substitute mark: LBC Charity
+// (no repo/site), LBC Live (no repo), LBC Wallet (repo holds no logo
+// artwork), LBCOS, Driver Portal.
 export const nodes = [
   {
     id: 'lbc-network',
@@ -32,6 +39,7 @@ export const nodes = [
       'DeFi protocol, $LBC token, and liquidity layer powering the LBC ecosystem.',
     status: 'LIVE',
     icon: Globe,
+    logo: 'protocol',
   },
   // Level 3 — Active Platforms (verified LBC-owned public platforms)
   {
@@ -58,6 +66,7 @@ export const nodes = [
     description: 'AI builder and intelligence platform for the LBC ecosystem.',
     status: 'LIVE',
     icon: Sparkles,
+    logo: 'ai',
   },
   {
     id: 'lbc-auto',
@@ -96,6 +105,7 @@ export const nodes = [
     description: 'Help, documentation, and customer support for the LBC ecosystem.',
     status: 'LIVE',
     icon: LifeBuoy,
+    logo: 'support',
   },
   // Level 4 — Emerging Products (LBC-owned, in progress)
   {
