@@ -33,7 +33,7 @@ export const products = [
   { name: 'LBC Charity', domain: 'lbchub.org', href: 'https://lbchub.org', role: 'Platform', status: 'LIVE', category: 'Payments', icon: Heart, description: 'Direct wallet donations with transparent on-chain records.' },
   { name: 'LBC Support', domain: 'lbchub.support', href: 'https://lbchub.support', role: 'Platform', status: 'LIVE', category: 'Support', icon: LifeBuoy, description: 'Help, documentation, and customer support across the LBC ecosystem.' },
   { name: '$LBC Token', domain: 'Solana', href: '#protocol', role: 'Asset', status: 'LIVE', category: 'On-chain', icon: Coins, description: 'Native utility token on Solana for the LBC ecosystem.' },
-  { name: 'LBC Wallet', domain: 'lumina-blockchain.com', href: 'https://lumina-blockchain.com', role: 'Emerging', status: 'BUILDING', category: 'Payments', icon: Wallet, description: 'Solana-native payments and $LBC token layer — in development.' },
+  { name: 'LBC Wallet', domain: 'lumina-blockchain.com', href: '#ecosystem', role: 'Emerging', status: 'BUILDING', category: 'Payments', icon: Wallet, description: 'Solana-native payments and $LBC token layer — in development.' },
   { name: 'LBC Live', domain: 'lbchub.live', href: 'https://lbchub.live', role: 'Emerging', status: 'BUILDING', category: 'Creator', icon: Globe, description: 'Creator economy and streaming — in development.' },
   { name: 'LBCOS', domain: 'In development', href: '#ecosystem', role: 'Emerging', status: 'BUILDING', category: 'OS', icon: Cpu, description: 'Core operating system being engineered — in development.' },
   { name: 'Driver Portal', domain: 'In development', href: '#ecosystem', role: 'Emerging', status: 'BUILDING', category: 'Operations', icon: Car, description: 'Driver earnings and management platform — in development.' },
@@ -49,10 +49,10 @@ export const liveProductCount = liveProducts.length;
 // Partners / clients — appear ONLY here, never in Family Tree or product counts.
 // Colosseum intentionally removed per owner instruction.
 export const partners = [
-  { name: 'Haj Rims & Tires', tag: 'Active Profile', description: 'Automotive rims & tires — part of the LBC Network active roster.', href: null, color: 'mint' },
-  { name: 'Belal Auto Services', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'green' },
+  { name: 'Haj Rims & Tires', tag: 'Active Client', description: 'Automotive rims & tires — part of the LBC Network active roster.', href: null, color: 'mint' },
+  { name: 'Belal Auto Service', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'green' },
   { name: 'AKA Auto Group', tag: 'Active Client', description: 'Automotive group client of LBC Network.', href: null, color: 'lime' },
-  { name: 'Terry Fox Auto', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'lime' },
+  { name: 'Terry Fox Auto Center', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'lime' },
   { name: 'Al Radi Home', tag: 'Active Client', description: 'Luxury furniture and home lifestyle client of LBC Network.', href: 'https://alradihome.ca', color: 'mint' },
 ];
 
