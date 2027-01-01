@@ -1,11 +1,9 @@
 import React from 'react';
 import { ArrowRight, Github } from 'lucide-react';
 import Reveal from './Reveal';
-import LbcLogo, { LBC_LOGO_512 } from '@/components/LbcLogo';
+import LbcLogo from '@/components/LbcLogo';
 import { HeroSpaceField } from '@/components/SiteBackground';
 import { liveProductCount, GITHUB_URL } from '@/data/ecosystem';
-
-const LOGO_512 = LBC_LOGO_512;
 
 export default function EcosystemHero() {
   const stats = [
@@ -18,14 +16,13 @@ export default function EcosystemHero() {
     <section className="relative pt-28 lg:pt-40 pb-20 lg:pb-28 overflow-hidden" id="top">
       {/* deep-space field: nebula clouds, milky-way band, layered stars, constellation */}
       <HeroSpaceField />
-      {/* the real logo artwork, large and soft, as a hero backdrop */}
-      <img
-        src={LOGO_512}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute -top-32 right-[-140px] w-[560px] h-[560px] object-contain opacity-[0.08] blur-2xl"
+      {/* the real logo artwork, large and soft, as a hero backdrop — through
+          the central LbcLogo like every other network logo on the site */}
+      <LbcLogo
+        size={560}
+        decorative
         loading="eager"
-        decoding="async"
+        className="pointer-events-none select-none absolute -top-32 right-[-140px] opacity-[0.08] blur-2xl"
       />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal y={32}>
@@ -44,7 +41,7 @@ export default function EcosystemHero() {
                 className="absolute -inset-5 rounded-full border border-white/10"
                 aria-hidden="true"
               />
-              <LbcLogo size="hero" priority className="relative" />
+              <LbcLogo size="hero" priority breathe className="relative" />
             </div>
             <div className="flex-1 order-2 lg:order-1">
           <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-[#2E9BFF]/80 mb-5 flex items-center gap-2.5">

@@ -7,7 +7,7 @@ const UserNotRegisteredError = () => {
       <div className="max-w-md w-full p-8 bg-white rounded-lg shadow-lg border border-slate-100">
         <div className="text-center">
           <div className="flex justify-center mb-6">
-            <LbcLogo size="lg" />
+            <LbcLogo size="lg" breathe />
           </div>
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-orange-100">
             <svg className="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
