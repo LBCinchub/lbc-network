@@ -4,6 +4,7 @@ import SiteBackground from '@/components/SiteBackground';
 import FloatingChat from '@/components/FloatingChat';
 import FamilyTree from '@/components/FamilyTree';
 import EcosystemHero from '@/components/sections/EcosystemHero';
+import BenefitBusinesses from '@/components/sections/BenefitBusinesses';
 import LiveNow from '@/components/sections/LiveNow';
 import LbcAi from '@/components/sections/LbcAi';
 import ProtocolToken from '@/components/sections/ProtocolToken';
@@ -32,6 +33,7 @@ export default function Home() {
 
       <main id="main" className="relative z-10">
         <EcosystemHero />
+        <BenefitBusinesses />
         <LiveNow />
         <LbcAi />
         <ProtocolToken />
