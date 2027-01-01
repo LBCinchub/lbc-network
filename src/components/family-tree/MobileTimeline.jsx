@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import { nodes, LEVELS } from './nodes';
 import { usePrefersReducedMotion } from './hooks';
+import PropertyMark from '../PropertyMark';
 
 export default function MobileTimeline({ filter }) {
   const [open, setOpen] = useState(null);
@@ -32,7 +33,6 @@ export default function MobileTimeline({ filter }) {
               </p>
               <div className="space-y-3">
                 {lvlNodes.map((n) => {
-                  const Icon = n.icon;
                   const isOpen = open === n.id;
                   const mismatch = nodeMismatch(n);
                   const isHttp = n.href.startsWith('http');
@@ -62,9 +62,7 @@ export default function MobileTimeline({ filter }) {
                         aria-controls={`m-${n.id}`}
                         className="w-full min-h-[56px] flex items-center gap-3 p-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
                       >
-                        <span className="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4 text-white/70" />
-                        </span>
+                        <PropertyMark logo={n.logo} size={48} />
                         <span className="flex-1 min-w-0">
                           <span className="flex items-center gap-2">
                             {isHttp ? (
@@ -74,12 +72,12 @@ export default function MobileTimeline({ filter }) {
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
                                 aria-label={`Visit ${n.publicName} at ${host} (opens in a new tab)`}
-                                className="text-sm font-semibold text-white truncate underline-offset-4 hover:text-[#A8D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded"
+                                className="text-base font-semibold text-white truncate underline-offset-4 hover:text-[#A8D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded"
                               >
                                 {n.publicName}
                               </a>
                             ) : (
-                              <span className="text-sm font-semibold text-white truncate">
+                              <span className="text-base font-semibold text-white truncate">
                                 {n.publicName}
                               </span>
                             )}
