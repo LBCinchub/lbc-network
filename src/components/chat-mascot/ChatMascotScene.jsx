@@ -2,14 +2,21 @@ import React from 'react';
 import LbcLogo from '@/components/LbcLogo';
 import CuteRobot from './CuteRobot';
 
-// The chat mascot scene: the cute robot standing in front of a wall, with
-// the property's REAL logo hanging on the wall behind it. The logo is the
-// canonical LbcLogo component (the approved transparent artwork, byte-exact)
-// — never a redraw. The wall logo breathes: a slow glow swell on a ~4s
-// ease-in-out cycle (see .mascot-wall-logo in index.css), and the robot
-// bobs gently; both animations only run under
+// The chat mascot scene: the cute dark robot standing in front of a wall,
+// with the property's REAL logo hanging on the wall behind it. The logo is
+// the canonical LbcLogo component (the approved transparent artwork,
+// byte-exact) — never a redraw. The wall logo breathes: its light radiates
+// from the CENTER of the logo outward — a radial core glow in the logo's
+// own colours (.mascot-core-glow in index.css) swelling and easing on a
+// ~4s cycle, like the bright middle of the LBC Network mark — and the
+// robot bobs gently; both animations only run under
 // prefers-reduced-motion: no-preference.
-export default function ChatMascotScene({ variant = 'header' }) {
+//
+// When a visitor types a trick command in the chat ("run", "jump",
+// "take a nap"...), the chat passes the trick name down and the robot
+// performs it — see robotTricks.js and the .trick-* keyframes in
+// index.css. Under reduced motion the chat never sets a trick.
+export default function ChatMascotScene({ variant = 'header', trick = null }) {
   const isHeader = variant === 'header';
   return (
     <div
@@ -20,15 +27,21 @@ export default function ChatMascotScene({ variant = 'header' }) {
       }}
       aria-hidden="true"
     >
-      {/* logo on the wall */}
+      {/* logo on the wall — light radiating from its center outward */}
       <div
         className={`absolute left-1/2 -translate-x-1/2 ${isHeader ? 'top-3' : 'top-[5px]'}`}
       >
         <span
           className="mascot-wall-logo inline-flex"
-          style={{ '--mascot-glow': 'rgba(46,155,255,0.55)' }}
+          style={{
+            '--mascot-glow': 'rgba(46,155,255,0.55)',
+            '--mascot-glow-core': 'rgba(191,226,255,0.95)',
+          }}
         >
-          <LbcLogo size={isHeader ? 'lg' : 'sm'} />
+          <span className="mascot-core-glow" />
+          <span className="relative inline-flex">
+            <LbcLogo size={isHeader ? 'lg' : 'sm'} />
+          </span>
         </span>
       </div>
 
@@ -42,8 +55,21 @@ export default function ChatMascotScene({ variant = 'header' }) {
       />
 
       {/* the robot, standing in front of the wall */}
-      <div className="mascot-bob absolute left-1/2 -translate-x-1/2 bottom-[4%]">
-        <CuteRobot style={{ height: isHeader ? 92 : 47, width: 'auto', display: 'block' }} />
+      <div
+        className="absolute left-1/2 bottom-[4%]"
+        style={{ transform: 'translateX(-50%)' }}
+      >
+        <div className={trick ? `mascot-trick trick-${trick}` : undefined}>
+          <div className="mascot-bob">
+            <CuteRobot style={{ height: isHeader ? 92 : 47, width: 'auto', display: 'block' }} />
+          </div>
+        </div>
+        {trick === 'nap' && (
+          <span className="mascot-zzz">
+            Z<i>z</i>
+            <i>z</i>
+          </span>
+        )}
       </div>
     </div>
   );
