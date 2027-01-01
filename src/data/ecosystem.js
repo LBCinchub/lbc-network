@@ -58,6 +58,21 @@ export const partners = [
 
 export const activeClientCount = partners.filter((p) => p.tag === 'Active Client').length;
 
+// Wider network roster for the scrolling strip under Partners — local
+// businesses in the LBC Network. Distinct from `partners` above (the LBC
+// Auto client roster behind the hero's active-client count); do not merge
+// the two lists.
+export const networkBusinesses = [
+  { name: 'Haj Rims & Tires', type: 'Auto Service' },
+  { name: 'AKA Auto Group', type: 'Auto Service' },
+  { name: 'Terry Fox Auto Center', type: 'Auto Service' },
+  { name: 'Al Radi Home', type: 'Home Services' },
+  { name: 'I&I Auto Service', type: 'Mechanic, Ottawa (Rochester St)' },
+  { name: 'Bumper Bros', type: 'Body Shop' },
+  { name: 'W7 Auto Service', type: 'Windshield Shop' },
+  { name: 'Terry Fox Towing', type: 'Towing' },
+];
+
 export const services = [
   { icon: Store, title: 'Marketplace & Storefronts', description: 'Commerce, listings, and storefront capabilities delivered through LBC Hub.' },
   { icon: Wrench, title: 'Operations Software', description: 'Shop and fleet management tooling, including LBC Auto for automotive businesses.' },

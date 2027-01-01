@@ -112,8 +112,8 @@ export const nodes = [
     parentId: 'lbc-protocol',
     level: 4,
     publicName: 'LBC Wallet',
-    domain: 'lumina-blockchain.com',
-    href: 'https://lumina-blockchain.com',
+    domain: 'In development',
+    href: '#wallet',
     role: 'Emerging',
     description:
       'Solana-native payments, $LBC token, and frictionless finance layer.',
