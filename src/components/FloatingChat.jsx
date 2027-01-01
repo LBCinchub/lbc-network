@@ -113,7 +113,7 @@ export default function FloatingChat() {
           onClick={() => setIsOpen(true)}
           aria-expanded={isOpen}
           aria-label="Open LBC Network chat"
-          className="fixed bottom-6 right-6 z-40 w-[92px] h-[76px] rounded-2xl overflow-hidden shadow-lg shadow-[#7510C9]/30 ring-1 ring-white/15 hover:ring-white/30 hover:scale-[1.03] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
+          className="fixed bottom-6 right-6 z-40 w-[76px] h-[62px] rounded-2xl shadow-lg shadow-[#7510C9]/30 ring-1 ring-white/15 hover:ring-white/30 hover:scale-[1.03] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
         >
           <ChatMascotScene variant="launcher" trick={trick} />
         </button>
