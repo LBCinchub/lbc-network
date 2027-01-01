@@ -2,7 +2,7 @@ import React from 'react';
 import LbcLogo from '@/components/LbcLogo';
 import CuteRobot from './CuteRobot';
 
-// The chat mascot scene: the cute dark robot standing in front of a wall,
+// The chat mascot scene: the LBC bot — the ecosystem’s one recognized chat mascot — standing in front of a wall,
 // with the property's REAL logo hanging on the wall behind it. The logo is
 // the canonical LbcLogo component (the approved transparent artwork,
 // byte-exact) — never a redraw. The wall logo breathes: its light radiates
