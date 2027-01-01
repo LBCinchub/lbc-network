@@ -163,3 +163,37 @@
     animation-iteration-count: infinite;
   }
 }
+
+@keyframes network-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Scrolling strip of businesses in the LBC Network (Partners section).
+   The track holds the list twice and slides -50% for a seamless loop.
+   Animates only when the user has NOT requested reduced motion, and
+   pauses on hover. Under reduced motion there is no scroll: the
+   duplicate copy is hidden and the single list wraps statically. */
+@media (prefers-reduced-motion: no-preference) {
+  .network-marquee-track {
+    animation: network-marquee 42s linear infinite;
+  }
+  .network-marquee:hover .network-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+  .network-marquee-dup {
+    display: none;
+  }
+}

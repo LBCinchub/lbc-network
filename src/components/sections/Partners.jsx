@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
+import NetworkStrip from './NetworkStrip';
 import { partners, activeClientCount } from '@/data/ecosystem';
 
 const TAG_STYLES = {
@@ -67,6 +68,8 @@ export default function Partners() {
             ))}
           </ul>
         </Reveal>
+
+        <NetworkStrip />
       </div>
     </section>
   );
