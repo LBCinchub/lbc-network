@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import EcosystemMap from './family-tree/EcosystemMap';
 import MobileTimeline from './family-tree/MobileTimeline';
+import PropertyMark from './PropertyMark';
 import { getNode, getChildren, LEVELS } from './family-tree/nodes';
 import { useMediaQuery, usePrefersReducedMotion } from './family-tree/hooks';
 
@@ -109,6 +110,9 @@ export default function FamilyTree() {
             <div className="mt-10 rounded-2xl glass-panel p-6 lg:p-8">
               <div className="flex flex-col lg:flex-row lg:items-start gap-6">
                 <div className="flex-1">
+                  <div className="flex items-start gap-5">
+                    <PropertyMark logo={selected.logo} size={88} className="mt-1" />
+                    <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-3">
                     <span
                       className="w-2.5 h-2.5 rounded-full"
@@ -170,6 +174,8 @@ export default function FamilyTree() {
                         {children.length > 0 &&
                           ` · powers ${children.map((c) => c.publicName).join(', ')}`}
                       </span>
+                    </div>
+                  </div>
                     </div>
                   </div>
                 </div>

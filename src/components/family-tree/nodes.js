@@ -18,6 +18,7 @@ export const nodes = [
       'Ecosystem foundation and governance — the parent root connecting every LBC property.',
     status: 'LIVE',
     icon: Brain,
+    logo: 'network',
   },
   {
     id: 'lbc-protocol',
@@ -44,6 +45,7 @@ export const nodes = [
     description: 'Social marketplace and travel planner for the LBC community.',
     status: 'LIVE',
     icon: Store,
+    logo: 'hub',
   },
   {
     id: 'lbc-ai',
@@ -68,6 +70,7 @@ export const nodes = [
     description: 'Intelligence-driven floor software for automotive shops.',
     status: 'LIVE',
     icon: Wrench,
+    logo: 'auto',
   },
   {
     id: 'lbc-charity',

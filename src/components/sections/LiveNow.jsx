@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Circle } from 'lucide-react';
 import Reveal from './Reveal';
+import PropertyMark from '../PropertyMark';
 import { liveProducts, buildingProducts, nextProducts } from '@/data/ecosystem';
 
 const STATUS = {
@@ -10,15 +11,12 @@ const STATUS = {
 };
 
 function Card({ p }) {
-  const Icon = p.icon;
   const s = STATUS[p.status];
   const external = p.href.startsWith('http');
   return (
     <div className="group relative p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/20 transition-colors flex flex-col">
-      <div className="flex items-center justify-between mb-4">
-        <span className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
-          <Icon className="w-5 h-5 text-white/70" />
-        </span>
+      <div className="flex items-start justify-between mb-4">
+        <PropertyMark logo={p.logo} size={64} />
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-bold ${s.border} ${s.text}`}
         >
@@ -26,8 +24,8 @@ function Card({ p }) {
           {p.status}
         </span>
       </div>
-      <h3 className="text-base font-semibold text-white">{p.name}</h3>
-      <p className="text-[11px] text-white/40 font-mono mt-0.5">{p.domain}</p>
+      <h3 className="text-lg font-semibold text-white">{p.name}</h3>
+      <p className="text-xs text-white/40 font-mono mt-0.5">{p.domain}</p>
       <p className="text-sm text-white/55 mt-3 leading-relaxed flex-1">{p.description}</p>
       <div className="mt-4 pt-3 border-t border-white/5">
         {external ? (

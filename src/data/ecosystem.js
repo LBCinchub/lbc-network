@@ -27,9 +27,9 @@ export const SOCIAL = {
 };
 
 export const products = [
-  { name: 'LBC Hub', domain: 'LBC-HUB.COM', href: 'https://LBC-HUB.COM', role: 'Platform', status: 'LIVE', category: 'Community & Commerce', icon: Store, description: 'Social marketplace and travel planner for the LBC community.' },
+  { name: 'LBC Hub', domain: 'LBC-HUB.COM', href: 'https://LBC-HUB.COM', role: 'Platform', status: 'LIVE', category: 'Community & Commerce', icon: Store, logo: 'hub', description: 'Social marketplace and travel planner for the LBC community.' },
   { name: 'LBC AI', domain: 'lbchub.site', href: 'https://lbchub.site', role: 'Platform', status: 'LIVE', category: 'AI', icon: Sparkles, description: 'AI builder and research workspace for the LBC ecosystem.' },
-  { name: 'LBC Auto', domain: 'lbchub.tech', href: 'https://lbchub.tech', role: 'Platform', status: 'LIVE', category: 'Operations', icon: Wrench, description: 'Shop management platform — $2,999 setup (incl. four training days); plans from $199/month.' },
+  { name: 'LBC Auto', domain: 'lbchub.tech', href: 'https://lbchub.tech', role: 'Platform', status: 'LIVE', category: 'Operations', icon: Wrench, logo: 'auto', description: 'Shop management platform — $2,999 setup (incl. four training days); plans from $199/month.' },
   { name: 'LBC Charity', domain: 'lbchub.org', href: 'https://lbchub.org', role: 'Platform', status: 'LIVE', category: 'Payments', icon: Heart, description: 'Direct wallet donations with transparent on-chain records.' },
   { name: 'LBC Support', domain: 'lbchub.support', href: 'https://lbchub.support', role: 'Platform', status: 'LIVE', category: 'Support', icon: LifeBuoy, description: 'Help, documentation, and customer support across the LBC ecosystem.' },
   { name: '$LBC Token', domain: 'Solana', href: '#protocol', role: 'Asset', status: 'LIVE', category: 'On-chain', icon: Coins, description: 'Native utility token on Solana for the LBC ecosystem.' },

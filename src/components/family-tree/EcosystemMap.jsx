@@ -1,6 +1,7 @@
 import React, { useRef, useState, useLayoutEffect, useMemo } from 'react';
 import { nodes, getAncestors, getDescendants } from './nodes';
 import { usePrefersReducedMotion } from './hooks';
+import PropertyMark from '../PropertyMark';
 
 const PLATFORM_IDS = nodes.filter((n) => n.level === 3).map((n) => n.id);
 const EMERGING_IDS = nodes.filter((n) => n.level === 4).map((n) => n.id);
@@ -13,32 +14,36 @@ const isExternalHref = (href) =>
 function tierFor(n) {
   if (n.level === 1)
     return {
-      cls: 'w-52 md:w-64 lg:w-72 min-h-[124px] px-3 py-4',
-      icon: 'w-7 h-7',
-      title: 'text-lg',
+      cls: 'w-52 md:w-64 lg:w-72 min-h-[172px] px-3 py-4',
+      mark: 84,
+      title: 'text-xl',
+      domain: 'text-xs',
       border: 'border-[#2E9BFF]/60',
       grad: 'from-[#2E9BFF]/25 to-[#2E9BFF]/5',
     };
   if (n.level === 2)
     return {
-      cls: 'w-44 md:w-52 lg:w-60 min-h-[108px] px-3 py-4',
-      icon: 'w-6 h-6',
-      title: 'text-base',
+      cls: 'w-44 md:w-52 lg:w-60 min-h-[152px] px-3 py-4',
+      mark: 68,
+      title: 'text-lg',
+      domain: 'text-[11px]',
       border: 'border-[#A34FE0]/50',
       grad: 'from-[#7510C9]/25 to-[#2E9BFF]/10',
     };
   if (n.level === 3)
     return {
-      cls: 'w-28 md:w-32 lg:w-44 min-h-[98px] px-2 py-3',
-      icon: 'w-5 h-5',
-      title: 'text-sm',
+      cls: 'w-28 md:w-32 lg:w-48 min-h-[144px] px-2 py-3',
+      mark: 56,
+      title: 'text-base',
+      domain: 'text-[11px]',
       border: 'border-white/10',
       grad: 'from-white/[0.06] to-transparent',
     };
   return {
-    cls: 'w-28 md:w-32 lg:w-40 min-h-[86px] px-2 py-3',
-    icon: 'w-4 h-4',
-    title: 'text-xs',
+    cls: 'w-28 md:w-32 lg:w-40 min-h-[128px] px-2 py-3',
+    mark: 48,
+    title: 'text-sm',
+    domain: 'text-[11px]',
     border: 'border-white/10',
     grad: 'from-white/[0.04] to-transparent',
   };
@@ -197,7 +202,6 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
 
   const renderNode = (n) => {
     const tier = tierFor(n);
-    const Icon = n.icon;
     const selected = selectedId === n.id;
     const mis = nodeMismatch(n);
     const dim = mis || (related && !related.has(n.id));
@@ -241,7 +245,7 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
           style={{ background: n.status === 'LIVE' ? '#2E9BFF' : '#A34FE0' }}
           aria-hidden="true"
         />
-        <Icon className={`${tier.icon} text-white/70 mb-2`} />
+        <PropertyMark logo={n.logo} size={tier.mark} className="mb-2" />
         {linked ? (
           <a
             href={n.href}
@@ -265,12 +269,12 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             aria-label={`Visit ${n.publicName} at ${n.domain} (opens in a new tab)`}
-            className={`text-[10px] text-white/40 mt-1 font-mono underline-offset-4 hover:text-[#A8D4FF] hover:underline ${linkFocus}`}
+            className={`${tier.domain} text-white/40 mt-1 font-mono underline-offset-4 hover:text-[#A8D4FF] hover:underline ${linkFocus}`}
           >
             {n.domain}
           </a>
         ) : (
-          <span className="text-[10px] text-white/40 mt-1 font-mono">{n.domain}</span>
+          <span className={`${tier.domain} text-white/40 mt-1 font-mono`}>{n.domain}</span>
         )}
         <span className="text-[9px] uppercase tracking-[0.15em] text-white/30 mt-1">
           {n.role}
