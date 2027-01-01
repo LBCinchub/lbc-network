@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, Send, Loader2, Sparkles } from 'lucide-react';
+import { X, Send, Loader2, Sparkles } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { usePrefersReducedMotion } from '@/components/family-tree/hooks';
+import ChatMascotScene from '@/components/chat-mascot/ChatMascotScene';
+import RobotIntro from '@/components/chat-mascot/RobotIntro';
 
 const GUIDED = [
   'What is live today?',
@@ -72,16 +74,29 @@ export default function FloatingChat() {
 
   return (
     <>
-      <button
-        ref={openBtnRef}
-        type="button"
-        onClick={() => setIsOpen((v) => !v)}
-        aria-expanded={isOpen}
-        aria-label={isOpen ? 'Close LBC Network chat' : 'Open LBC Network chat'}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#7510C9] to-[#0A74EA] hover:from-[#8B2BE2] hover:to-[#1B86F0] flex items-center justify-center shadow-lg shadow-[#7510C9]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
-      >
-        {isOpen ? <X className="w-6 h-6 text-white" /> : <MessageCircle className="w-6 h-6 text-white" />}
-      </button>
+      {isOpen ? (
+        <button
+          ref={openBtnRef}
+          type="button"
+          onClick={() => setIsOpen(false)}
+          aria-expanded={isOpen}
+          aria-label="Close LBC Network chat"
+          className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#7510C9] to-[#0A74EA] hover:from-[#8B2BE2] hover:to-[#1B86F0] flex items-center justify-center shadow-lg shadow-[#7510C9]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
+        >
+          <X className="w-6 h-6 text-white" />
+        </button>
+      ) : (
+        <button
+          ref={openBtnRef}
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-expanded={isOpen}
+          aria-label="Open LBC Network chat"
+          className="fixed bottom-6 right-6 z-40 w-[92px] h-[76px] rounded-2xl overflow-hidden shadow-lg shadow-[#7510C9]/30 ring-1 ring-white/15 hover:ring-white/30 hover:scale-[1.03] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
+        >
+          <ChatMascotScene variant="launcher" />
+        </button>
+      )}
 
       {isOpen && (
         <div
@@ -92,7 +107,8 @@ export default function FloatingChat() {
           className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] max-w-[400px] rounded-2xl bg-[#070B14]/95 backdrop-blur-md border border-white/10 shadow-2xl flex flex-col overflow-hidden"
           style={{ maxHeight: 'min(70vh, 560px)' }}
         >
-          <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2">
+          <ChatMascotScene variant="header" />
+          <div className="px-4 py-3 border-b border-t border-white/10 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#C084FC]" />
             <h3 className="text-white text-sm font-semibold">LBC Network</h3>
             <span className="ml-auto text-[11px] text-white/35">Ecosystem foundation</span>
@@ -162,6 +178,8 @@ export default function FloatingChat() {
           </form>
         </div>
       )}
+
+      <RobotIntro />
     </>
   );
 }
