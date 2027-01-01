@@ -30,30 +30,32 @@ function StripList({ duplicate = false }) {
   );
 }
 
-// Thin scrolling ticker of the businesses in the LBC Network, rendered at
-// the foot of the Partners section. The list is duplicated so the loop
+// Thin scrolling ticker of the businesses in the LBC Network, rendered as
+// its own section on the Home page. The list is duplicated so the loop
 // stays full; animation lives in index.css (.network-marquee*) and only
 // runs under prefers-reduced-motion: no-preference.
 export default function NetworkStrip() {
   return (
-    <Reveal delay={0.15}>
-      <div className="mt-16">
-        <h3 className="text-lg font-semibold text-white">
-          Businesses in the <span className="text-gradient-brand">LBC Network</span>
-        </h3>
-        <p className="text-sm text-white/40 mt-1 mb-6">
-          Local shops and services growing with the network.
-        </p>
-        <div
-          className="network-marquee relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-          aria-label="Businesses in the LBC Network"
-        >
-          <div className="network-marquee-track flex w-max">
-            <StripList />
-            <StripList duplicate />
+    <section id="network" className="relative z-10 py-20 lg:py-28">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <Reveal delay={0.15}>
+          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">
+            Businesses in the <span className="text-gradient-brand">LBC Network</span>
+          </h2>
+          <p className="text-white/45 max-w-2xl mb-10">
+            Local shops and services growing with the network.
+          </p>
+          <div
+            className="network-marquee relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+            aria-label="Businesses in the LBC Network"
+          >
+            <div className="network-marquee-track flex w-max">
+              <StripList />
+              <StripList duplicate />
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
-    </Reveal>
+    </section>
   );
 }
