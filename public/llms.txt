@@ -14,7 +14,7 @@
 ## Company
 
 - Legal name: LBC Network Inc.
-- Location: Ottawa, Canada
+- Location: Ottawa, Ontario, Canada
 - Founder: Mokhtar Tarek Samara
 - GitHub: https://github.com/LBCinchub
 - X: https://x.com/LBC_FOUNDER
