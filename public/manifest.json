@@ -9,13 +9,13 @@
   "theme_color": "#05080F",
   "icons": [
     {
-      "src": "https://base44.app/api/apps/699cff0a14d0376abefd6bc9/files/mp/public/699cff0a14d0376abefd6bc9/59db6f428_lbc-network-icon-192.png?v=1",
-      "sizes": "192x192",
+      "src": "/brand/lbc-network-logo-256-transparent.png",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://base44.app/api/apps/699cff0a14d0376abefd6bc9/files/mp/public/699cff0a14d0376abefd6bc9/bafd4a47c_lbc-network-icon-512.png?v=1",
+      "src": "/brand/lbc-network-logo-512-transparent.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

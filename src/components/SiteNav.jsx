@@ -55,7 +55,7 @@ export default function SiteNav() {
         aria-label="Primary"
       >
         <a href="#top" className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded-lg px-1">
-          <LbcLogo size={scrolled ? 'navc' : 'lg'} priority />
+          <LbcLogo size={scrolled ? 'navc' : 'lg'} priority breathe />
           <span className="text-lg font-semibold tracking-tight text-white">LBC Network</span>
         </a>
 

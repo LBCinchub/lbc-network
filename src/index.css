@@ -164,6 +164,64 @@
   }
 }
 
+/* ── LbcLogo breathing glow ─────────────────────────────────────────────
+   A slow, calm ~4s ease-in-out cycle: brightness swells and settles and a
+   soft halo in the logo's own azure #2E9BFF / violet #A34FE0 swells with
+   it — breathing light, in and out, never flashing. Applied by LbcLogo's
+   `breathe` prop to hero/header/footer/error placements only. Fully
+   disabled under prefers-reduced-motion. Values copied exactly from the
+   canonical Hub pass (hub-logo-breathe) — same mother palette. */
+@keyframes lbc-logo-breathe {
+  0%,
+  100% {
+    filter: brightness(1)
+      drop-shadow(0 0 6px rgba(46, 155, 255, 0.35))
+      drop-shadow(0 0 14px rgba(163, 79, 224, 0.18));
+  }
+  50% {
+    filter: brightness(1.14)
+      drop-shadow(0 0 14px rgba(46, 155, 255, 0.6))
+      drop-shadow(0 0 28px rgba(163, 79, 224, 0.32));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lbc-logo-breathe {
+    animation: lbc-logo-breathe 4s ease-in-out infinite;
+  }
+}
+
+/* ── Swinging stars ─────────────────────────────────────────────────────
+   The starfield gently swings: the far layer sways ±6px on an 11s
+   ease-in-out alternate cycle, the nearer layers drift on a slower 17s
+   cycle. Very slow and subtle, on top of the existing twinkle. These
+   keyframes/timings are the canonical copy shared across lbc.network,
+   lbc-hub-app, lbc-auto (landing) and lbc-protocol — copy them exactly,
+   never re-pick. Fully still under prefers-reduced-motion. */
+@keyframes star-sway {
+  from {
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    transform: translate3d(6px, 2px, 0);
+  }
+}
+@keyframes star-drift {
+  from {
+    transform: translate3d(5px, -3px, 0);
+  }
+  to {
+    transform: translate3d(-5px, 3px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-layer-sway {
+    animation: star-sway 11s ease-in-out infinite alternate;
+  }
+  .star-layer-drift {
+    animation: star-drift 17s ease-in-out infinite alternate;
+  }
+}
+
 @keyframes network-marquee {
   from {
     transform: translateX(0);
