@@ -1,5 +1,5 @@
 import React from 'react';
-import { PhoneCall, Wrench, ScanLine, Bot, Store } from 'lucide-react';
+import { PhoneCall, Wrench, ScanLine, Bot, Store, TrendingUp } from 'lucide-react';
 import Reveal from './Reveal';
 
 const benefits = [
@@ -33,6 +33,12 @@ const benefits = [
     description:
       'List your own goods and services on the LBC Hub marketplace and put them in front of the LBC community — your storefront and your listings, alongside the businesses already selling there.',
   },
+  {
+    icon: TrendingUp,
+    title: 'We help your business grow',
+    description:
+      'We look at what\'s really happening in your business, fix what\'s holding it back, and move it forward — more customers, more revenue.',
+  },
 ];
 
 export default function BenefitBusinesses() {
@@ -46,14 +52,14 @@ export default function BenefitBusinesses() {
           </h2>
           <p className="text-white/45 max-w-2xl mb-10">
             LBC is working tools, live today — an AI that answers your phone, runs your
-            shop's front desk, reads your customers' cars, works as your own agent, and
-            gives you a storefront on the marketplace. Here is what that means for a
-            business, in plain terms.
+            shop's front desk, reads your customers' cars, works as your own agent, gives
+            you a storefront on the marketplace, and people who help your business grow.
+            Here is what that means for a business, in plain terms.
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {benefits.map((b) => {
               const Icon = b.icon;
               return (
