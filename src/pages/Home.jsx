@@ -9,7 +9,7 @@ import LiveNow from '@/components/sections/LiveNow';
 import LbcAi from '@/components/sections/LbcAi';
 import ProtocolToken from '@/components/sections/ProtocolToken';
 import Services from '@/components/sections/Services';
-import Partners from '@/components/sections/Partners';
+import NetworkStrip from '@/components/sections/NetworkStrip';
 import FinalCta from '@/components/sections/FinalCta';
 import { SOCIAL } from '@/data/ecosystem';
 import { Github, Send, X } from 'lucide-react';
@@ -39,7 +39,7 @@ export default function Home() {
         <ProtocolToken />
         <FamilyTree />
         <Services />
-        <Partners />
+        <NetworkStrip />
         <FinalCta />
       </main>
 

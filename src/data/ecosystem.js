@@ -4,8 +4,8 @@ import {
 } from 'lucide-react';
 
 // Canonical verified LBC-owned product data. Single source of truth for cards,
-// counts, and live/now sections. Clients/partners live in `partners` below and
-// must NEVER be treated as LBC-owned products.
+// counts, and live/now sections. Businesses in the network live in
+// `networkBusinesses` below and must NEVER be treated as LBC-owned products.
 export const PORTAL = 'https://LBC-HUB.COM';
 export const MINT_ADDRESS = '2UoettzUUevYNNMhLYACqxjbvkpS4dnCZhbV6xFkuKkT';
 export const SOLSCAN_URL = `https://solscan.io/token/${MINT_ADDRESS}`;
@@ -46,22 +46,9 @@ export const buildingProducts = products.filter((p) => p.status === 'BUILDING');
 export const nextProducts = products.filter((p) => p.status === 'NEXT');
 export const liveProductCount = liveProducts.length;
 
-// Partners / clients — appear ONLY here, never in Family Tree or product counts.
-// Colosseum intentionally removed per owner instruction.
-export const partners = [
-  { name: 'Haj Rims & Tires', tag: 'Active Client', description: 'Automotive rims & tires — part of the LBC Network active roster.', href: null, color: 'mint' },
-  { name: 'Belal Auto Service', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'green' },
-  { name: 'AKA Auto Group', tag: 'Active Client', description: 'Automotive group client of LBC Network.', href: null, color: 'lime' },
-  { name: 'Terry Fox Auto Center', tag: 'Active Client', description: 'Automotive service client of LBC Network.', href: null, color: 'lime' },
-  { name: 'Al Radi Home', tag: 'Active Client', description: 'Luxury furniture and home lifestyle client of LBC Network.', href: 'https://alradihome.ca', color: 'mint' },
-];
-
-export const activeClientCount = partners.filter((p) => p.tag === 'Active Client').length;
-
-// Wider network roster for the scrolling strip under Partners — local
-// businesses in the LBC Network. Distinct from `partners` above (the LBC
-// Auto client roster behind the hero's active-client count); do not merge
-// the two lists.
+// Network roster for the scrolling "Businesses in the LBC Network" strip —
+// local businesses growing with the network. No count is published from
+// this list; the strip itself shows the network is busy.
 export const networkBusinesses = [
   { name: 'Haj Rims & Tires', type: 'Auto Service' },
   { name: 'AKA Auto Group', type: 'Auto Service' },

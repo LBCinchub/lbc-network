@@ -3,13 +3,12 @@ import { ArrowRight, Github } from 'lucide-react';
 import Reveal from './Reveal';
 import LbcLogo, { LBC_LOGO_512 } from '@/components/LbcLogo';
 import { HeroSpaceField } from '@/components/SiteBackground';
-import { activeClientCount, liveProductCount, GITHUB_URL } from '@/data/ecosystem';
+import { liveProductCount, GITHUB_URL } from '@/data/ecosystem';
 
 const LOGO_512 = LBC_LOGO_512;
 
 export default function EcosystemHero() {
   const stats = [
-    { value: String(activeClientCount), label: 'Active clients' },
     { value: String(liveProductCount), label: 'Live products' },
     { value: 'GitHub', label: 'Open-source footprint', href: GITHUB_URL, external: true },
     { value: 'Solana', label: 'Built on' },
@@ -90,7 +89,7 @@ export default function EcosystemHero() {
         </Reveal>
 
         <Reveal delay={0.15} className="mt-14 lg:mt-20">
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-white/10 pt-8">
+          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-white/10 pt-8">
             {stats.map((s) => {
               const content = (
                 <>

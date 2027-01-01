@@ -8,7 +8,6 @@ const LINKS = [
   { label: 'Ecosystem', href: '#ecosystem' },
   { label: 'LBC AI', href: '#lbc-ai' },
   { label: 'Protocol', href: '#protocol' },
-  { label: 'Partners', href: '#partners' },
   { label: 'Contact', href: '#contact' },
 ];
 
