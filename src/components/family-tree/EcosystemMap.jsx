@@ -5,6 +5,11 @@ import { usePrefersReducedMotion } from './hooks';
 const PLATFORM_IDS = nodes.filter((n) => n.level === 3).map((n) => n.id);
 const EMERGING_IDS = nodes.filter((n) => n.level === 4).map((n) => n.id);
 
+// Only real web destinations become links. Placeholder hrefs ('#lbcos',
+// '#driver') mark properties with no live site yet and stay plain text.
+const isExternalHref = (href) =>
+  typeof href === 'string' && href.startsWith('http');
+
 function tierFor(n) {
   if (n.level === 1)
     return {
@@ -196,14 +201,27 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
     const selected = selectedId === n.id;
     const mis = nodeMismatch(n);
     const dim = mis || (related && !related.has(n.id));
+    const linked = isExternalHref(n.href);
+    const linkFocus =
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded';
     return (
-      <button
+      <div
         key={n.id}
         ref={(el) => {
           nodeRefs.current[n.id] = el;
         }}
-        type="button"
+        role="button"
+        tabIndex={0}
         onClick={() => onSelect(n.id)}
+        onKeyDown={(e) => {
+          // Only when the node itself is focused — key presses on the inner
+          // name/domain links belong to the links.
+          if (e.target !== e.currentTarget) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(n.id);
+          }
+        }}
         onMouseEnter={() => onHover(n.id)}
         onMouseLeave={() => onHover(null)}
         onFocus={() => onHover(n.id)}
@@ -224,14 +242,40 @@ export default function EcosystemMap({ selectedId, onSelect, hoveredId, onHover,
           aria-hidden="true"
         />
         <Icon className={`${tier.icon} text-white/70 mb-2`} />
-        <span className={`${tier.title} font-semibold text-white`}>
-          {n.publicName}
-        </span>
-        <span className="text-[10px] text-white/40 mt-1 font-mono">{n.domain}</span>
+        {linked ? (
+          <a
+            href={n.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            aria-label={`Visit ${n.publicName} at ${n.domain} (opens in a new tab)`}
+            className={`${tier.title} font-semibold text-white underline-offset-4 hover:text-[#A8D4FF] hover:underline ${linkFocus}`}
+          >
+            {n.publicName}
+          </a>
+        ) : (
+          <span className={`${tier.title} font-semibold text-white`}>
+            {n.publicName}
+          </span>
+        )}
+        {linked ? (
+          <a
+            href={n.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            aria-label={`Visit ${n.publicName} at ${n.domain} (opens in a new tab)`}
+            className={`text-[10px] text-white/40 mt-1 font-mono underline-offset-4 hover:text-[#A8D4FF] hover:underline ${linkFocus}`}
+          >
+            {n.domain}
+          </a>
+        ) : (
+          <span className="text-[10px] text-white/40 mt-1 font-mono">{n.domain}</span>
+        )}
         <span className="text-[9px] uppercase tracking-[0.15em] text-white/30 mt-1">
           {n.role}
         </span>
-      </button>
+      </div>
     );
   };
 

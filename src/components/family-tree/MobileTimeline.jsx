@@ -36,6 +36,9 @@ export default function MobileTimeline({ filter }) {
                   const isOpen = open === n.id;
                   const mismatch = nodeMismatch(n);
                   const isHttp = n.href.startsWith('http');
+                  const host = isHttp
+                    ? new URL(n.href).hostname.replace(/^www\./, '')
+                    : null;
                   return (
                     <div
                       key={n.id}
@@ -44,21 +47,42 @@ export default function MobileTimeline({ filter }) {
                       } bg-white/[0.03] overflow-hidden`}
                       style={{ opacity: mismatch ? 0.45 : 1 }}
                     >
-                      <button
-                        type="button"
+                      <div
+                        role="button"
+                        tabIndex={0}
                         onClick={() => setOpen(isOpen ? null : n.id)}
+                        onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget) return;
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setOpen(isOpen ? null : n.id);
+                          }
+                        }}
                         aria-expanded={isOpen}
                         aria-controls={`m-${n.id}`}
-                        className="w-full min-h-[56px] flex items-center gap-3 p-4 text-left"
+                        className="w-full min-h-[56px] flex items-center gap-3 p-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
                       >
                         <span className="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center shrink-0">
                           <Icon className="w-4 h-4 text-white/70" />
                         </span>
                         <span className="flex-1 min-w-0">
                           <span className="flex items-center gap-2">
-                            <span className="text-sm font-semibold text-white truncate">
-                              {n.publicName}
-                            </span>
+                            {isHttp ? (
+                              <a
+                                href={n.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`Visit ${n.publicName} at ${host} (opens in a new tab)`}
+                                className="text-sm font-semibold text-white truncate underline-offset-4 hover:text-[#A8D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded"
+                              >
+                                {n.publicName}
+                              </a>
+                            ) : (
+                              <span className="text-sm font-semibold text-white truncate">
+                                {n.publicName}
+                              </span>
+                            )}
                             <span
                               className="w-1.5 h-1.5 rounded-full shrink-0"
                               style={{
@@ -66,16 +90,29 @@ export default function MobileTimeline({ filter }) {
                               }}
                             />
                           </span>
-                          <span className="text-[11px] text-white/40 font-mono truncate block">
-                            {n.domain}
-                          </span>
+                          {isHttp ? (
+                            <a
+                              href={n.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              aria-label={`Visit ${n.publicName} at ${host} (opens in a new tab)`}
+                              className="text-[11px] text-white/40 font-mono truncate block underline-offset-4 hover:text-[#A8D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded"
+                            >
+                              {n.domain}
+                            </a>
+                          ) : (
+                            <span className="text-[11px] text-white/40 font-mono truncate block">
+                              {n.domain}
+                            </span>
+                          )}
                         </span>
                         <ChevronDown
                           className={`w-4 h-4 text-white/40 shrink-0 transition-transform ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
-                      </button>
+                      </div>
                       <AnimatePresence initial={false}>
                         {isOpen && (
                           <motion.div
@@ -114,7 +151,7 @@ export default function MobileTimeline({ filter }) {
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center gap-2 text-xs font-semibold text-[#7DB9FF] hover:text-[#A8D4FF] min-h-[44px] py-2"
                                 >
-                                  Visit Site <ExternalLink className="w-3 h-3" />
+                                  Visit {host} <ExternalLink className="w-3 h-3" />
                                 </a>
                               ) : (
                                 <span className="inline-flex items-center text-xs text-white/30 min-h-[44px] py-2">

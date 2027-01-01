@@ -23,6 +23,9 @@ export default function FamilyTree() {
   const parent = selected?.parentId ? getNode(selected.parentId) : null;
   const children = selected ? getChildren(selected.id) : [];
   const isHttp = selected?.href.startsWith('http');
+  const visitHost = isHttp
+    ? new URL(selected.href).hostname.replace(/^www\./, '')
+    : null;
 
   return (
     <section id="ecosystem" className="relative z-10 py-20 lg:py-28">
@@ -119,10 +122,34 @@ export default function FamilyTree() {
                     </span>
                   </div>
                   <h3 className="text-2xl font-bold text-white mb-1">
-                    {selected.publicName}
+                    {isHttp ? (
+                      <a
+                        href={selected.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${selected.publicName} at ${visitHost} (opens in a new tab)`}
+                        className="underline-offset-4 hover:text-[#A8D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded"
+                      >
+                        {selected.publicName}
+                      </a>
+                    ) : (
+                      selected.publicName
+                    )}
                   </h3>
                   <p className="text-sm text-white/40 font-mono mb-4">
-                    {selected.domain}
+                    {isHttp ? (
+                      <a
+                        href={selected.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${selected.publicName} at ${visitHost} (opens in a new tab)`}
+                        className="underline-offset-4 hover:text-[#A8D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60 rounded"
+                      >
+                        {selected.domain}
+                      </a>
+                    ) : (
+                      selected.domain
+                    )}
                   </p>
                   <p className="text-white/60 leading-relaxed mb-5 max-w-xl">
                     {selected.description}
@@ -163,7 +190,7 @@ export default function FamilyTree() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-[#2E9BFF] hover:bg-[#57AEFF] text-[#03101F] text-sm font-semibold transition-all min-h-[44px]"
                     >
-                      Visit Site <ExternalLink className="w-4 h-4" />
+                      Visit {visitHost} <ExternalLink className="w-4 h-4" />
                     </a>
                   ) : (
                     <div className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl border border-white/10 text-white/40 text-sm min-h-[44px]">
