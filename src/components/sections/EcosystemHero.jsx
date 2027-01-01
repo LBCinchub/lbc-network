@@ -46,7 +46,7 @@ export default function EcosystemHero() {
                 className="absolute -inset-5 rounded-full border border-white/10"
                 aria-hidden="true"
               />
-              <LbcLogo size="hero" priority className="relative rounded-[2rem] shadow-2xl shadow-[#0A74EA]/25" />
+              <LbcLogo size="hero" priority className="relative" />
             </div>
             <div className="flex-1 order-2 lg:order-1">
           <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-[#2E9BFF]/80 mb-5 flex items-center gap-2.5">
