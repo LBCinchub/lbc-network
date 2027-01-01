@@ -39,7 +39,7 @@ export const nodes = [
     level: 3,
     publicName: 'LBC Hub',
     domain: 'LBC-HUB.COM',
-    href: 'https://LBC-HUB.COM',
+    href: 'https://lbc-hub.com',
     role: 'Platform',
     description: 'Social marketplace and travel planner for the LBC community.',
     status: 'LIVE',
