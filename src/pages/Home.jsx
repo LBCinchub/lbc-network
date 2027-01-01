@@ -48,7 +48,7 @@ export default function Home() {
           <div className="flex flex-col items-center md:items-start gap-2 text-center md:text-left">
             <LbcLogo size="xl" />
             <p className="text-white/40 text-sm font-semibold">LBC Network Inc.</p>
-            <p className="text-white/30 text-xs">Ottawa, Canada</p>
+            <p className="text-white/30 text-xs">Ottawa, Ontario, Canada</p>
             <p className="text-white/25 text-xs">&copy; {new Date().getFullYear()} LBC Network Inc.</p>
           </div>
           <div className="flex items-center gap-3">

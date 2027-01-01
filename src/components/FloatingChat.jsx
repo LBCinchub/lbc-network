@@ -10,7 +10,7 @@ const GUIDED = [
 ];
 
 const WELCOME =
-  "Hi — I'm LBC AI. I can help you navigate the LBC ecosystem: what's live, which product fits your needs, and how to work with us.";
+  "Hi — I'm LBC Network. I can help you explore the whole LBC family: what's live, which product fits your needs, and how to work with us.";
 
 export default function FloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
@@ -53,12 +53,12 @@ export default function FloatingChat() {
     setIsLoading(true);
     try {
       const res = await base44.functions.invoke('lbcNetworkAi', { message: content });
-      const reply = res?.data?.reply || "I couldn't generate a response right now. Please try again or visit https://LBC-HUB.COM.";
+      const reply = res?.data?.reply || "I couldn't generate a response right now. Please try again or visit https://lbc.network.";
       setMessages((prev) => [...prev, { id: idRef.current++, role: 'assistant', content: reply }]);
     } catch {
       setMessages((prev) => [
         ...prev,
-        { id: idRef.current++, role: 'assistant', content: "Something went wrong on my end. Please try again shortly or visit https://LBC-HUB.COM." },
+        { id: idRef.current++, role: 'assistant', content: "Something went wrong on my end. Please try again shortly or visit https://lbc.network." },
       ]);
     } finally {
       setIsLoading(false);
@@ -77,7 +77,7 @@ export default function FloatingChat() {
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-expanded={isOpen}
-        aria-label={isOpen ? 'Close LBC AI chat' : 'Open LBC AI chat'}
+        aria-label={isOpen ? 'Close LBC Network chat' : 'Open LBC Network chat'}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#7510C9] to-[#0A74EA] hover:from-[#8B2BE2] hover:to-[#1B86F0] flex items-center justify-center shadow-lg shadow-[#7510C9]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E9BFF]/60"
       >
         {isOpen ? <X className="w-6 h-6 text-white" /> : <MessageCircle className="w-6 h-6 text-white" />}
@@ -87,15 +87,15 @@ export default function FloatingChat() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="LBC AI chat"
+          aria-label="LBC Network chat"
           ref={panelRef}
           className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] max-w-[400px] rounded-2xl bg-[#070B14]/95 backdrop-blur-md border border-white/10 shadow-2xl flex flex-col overflow-hidden"
           style={{ maxHeight: 'min(70vh, 560px)' }}
         >
           <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#C084FC]" />
-            <h3 className="text-white text-sm font-semibold">LBC AI</h3>
-            <span className="ml-auto text-[11px] text-white/35">Ecosystem navigator</span>
+            <h3 className="text-white text-sm font-semibold">LBC Network</h3>
+            <span className="ml-auto text-[11px] text-white/35">Ecosystem foundation</span>
           </div>
 
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -137,17 +137,17 @@ export default function FloatingChat() {
           )}
 
           <form onSubmit={handleSubmit} className="border-t border-white/10 p-3 flex gap-2">
-            <label htmlFor="lbc-ai-input" className="sr-only">
-              Ask LBC AI
+            <label htmlFor="lbc-network-input" className="sr-only">
+              Ask LBC Network
             </label>
             <input
-              id="lbc-ai-input"
+              id="lbc-network-input"
               ref={inputRef}
               type="text"
               value={input}
               maxLength={500}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about LBC..."
+              placeholder="Ask LBC Network..."
               disabled={isLoading}
               className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#2E9BFF]/60 disabled:opacity-50"
             />
