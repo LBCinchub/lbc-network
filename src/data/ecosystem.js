@@ -12,7 +12,7 @@ export const SOLSCAN_URL = `https://solscan.io/token/${MINT_ADDRESS}`;
 export const GITHUB_URL = 'https://github.com/LBCinchub';
 
 export const CONTACT = {
-  email: 'Tarek-Samara@LBC-HUB.COM',
+  email: 'Tarek@lbc.network',
   phone: '+1 613-314-1994',
   phoneHref: 'tel:+16133141994',
   portal: 'https://LBC-HUB.COM',
