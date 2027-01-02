@@ -48,7 +48,7 @@ const KNOWLEDGE = [
   'Do NOT share private business addresses, phone numbers, revenue, or internal details.',
   '',
   'OFFICIAL CONTACT:',
-  '- Email: Tarek-Samara@LBC-HUB.COM',
+  '- Email: Tarek@lbc.network',
   '- Website: https://lbc.network',
   '- GitHub: https://github.com/LBCinchub',
   '',
